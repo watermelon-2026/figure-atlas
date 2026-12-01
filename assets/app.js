@@ -30,7 +30,7 @@
   function escapeHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const state = {domain:"all",kind:"all",tag:"all",q:"",sort:"curated",view:"all"};
-  const curated = ["fig-29","fig-30","fig-31","fig-32","fig-33","fig-34","fig-35","fig-36","fig-37","fig-38","fig-12","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03","fig-11","fig-05","fig-08","fig-09","fig-02","fig-01"];
+  const curated = ["fig-39","fig-40","fig-41","fig-42","fig-43","fig-29","fig-30","fig-31","fig-32","fig-33","fig-34","fig-35","fig-36","fig-37","fig-38","fig-12","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03","fig-11","fig-05","fig-08","fig-09","fig-02","fig-01"];
   let filtered=[], shown=0, currentId=null, opener=null, aboutOpener=null, lazyIO=null;
   const PAGE=24, gallery=$("#gallery"), lb=$("#lightbox"), about=$("#about-modal");
   const desktopMedia=typeof window.matchMedia==="function"?window.matchMedia("(min-width:981px)"):null;
