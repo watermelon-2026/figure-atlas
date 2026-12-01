@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="面向科研人员的绘图灵感图库。从真实论文图例中寻找布局、配色、渐变、机制表达和视觉叙事的灵感。">
-  <meta name="figure-atlas-version" content="1796136588">
+  <meta name="figure-atlas-version" content="1796137412">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="科研绘图灵感库 · Figure Atlas">
   <meta property="og:description" content="看一张好图，找到下一张科研图的灵感。按学科、图形类型与设计亮点探索。">
@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://watermelon-2026.github.io/figure-atlas/">
   <meta property="og:url" content="https://watermelon-2026.github.io/figure-atlas/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/base.css?v=1796136588">
-  <link rel="stylesheet" href="assets/style.css?v=1796136588">
-  <link rel="stylesheet" href="assets/layout.css?v=1796136588">
+  <link rel="stylesheet" href="assets/base.css?v=1796137412">
+  <link rel="stylesheet" href="assets/style.css?v=1796137412">
+  <link rel="stylesheet" href="assets/layout.css?v=1796137412">
 </head>
 <body>
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -62,6 +62,12 @@
       <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" aria-label="搜索图例" data-i18n-ph="search.ph" placeholder="搜索图例或关键词…"><button id="clear-search" class="clear-btn" type="button" aria-label="清空搜索" hidden>×</button><kbd aria-hidden="true">/</kbd></div>
       <button class="random-button" id="random-figure" type="button"><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="random">随机发现</span></button>
     </div>
+    <div class="web-collection-entry">
+      <button class="web-collection-button" id="nav-web-collection" type="button" aria-pressed="false" aria-controls="gallery">
+        <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+        <span data-i18n="gallery.web">来源于网络的流程与框架图</span><span id="web-collection-count" class="web-collection-count" aria-hidden="true">38</span>
+      </button>
+    </div>
     <div id="academic-filters">
       <div class="filter-row"><span class="filter-name" data-i18n="filter.domain">学科领域</span><div class="chips" id="domain-chips" role="group" aria-label="学科领域筛选"></div></div>
       <div class="filter-row"><span class="filter-name" data-i18n="filter.kind">图形类型</span><div class="chips" id="kind-chips" role="group" aria-label="图形类型筛选"></div></div>
@@ -77,20 +83,10 @@
   </div>
   <div id="active-filters" class="active-filters" hidden></div>
   <div id="gallery" class="masonry"></div>
+  <div id="web-gallery" class="masonry" hidden></div>
   <div id="sentinel" class="sentinel" hidden><span class="spinner"></span><span data-i18n="loading">加载更多…</span></div>
   <div id="empty" class="empty-state" hidden><svg class="empty-icon icon"><use href="#i-search"/></svg><h3 id="empty-title" data-i18n="empty.title">还没有找到匹配的图例</h3><p id="empty-text" data-i18n="empty.text">试试减少筛选条件，或换一个关键词。</p><button id="reset-all" class="primary-btn" type="button" data-i18n="empty.reset">查看全部灵感</button></div>
   <p id="end-hint" class="end-hint"></p>
-  <section id="web-collection" aria-labelledby="web-collection-label" hidden>
-    <button class="web-collection-button" id="web-collection-toggle" type="button" aria-expanded="false" aria-controls="web-collection-content">
-      <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
-      <span id="web-collection-label" data-i18n="gallery.web">来源于网络的流程与框架图</span>
-      <span id="web-collection-count" class="web-collection-count" aria-hidden="true">38</span>
-    </button>
-    <div id="web-collection-content" class="web-collection-content" hidden>
-      <div id="web-gallery" class="masonry"></div>
-      <p id="web-collection-empty" class="result-count" data-i18n="noResults" hidden></p>
-    </div>
-  </section>
   <noscript><p>请启用 JavaScript 以浏览、搜索和筛选图库。</p></noscript>
 <footer class="site-footer"><div class="footer-simple"><div><strong>Figure Atlas</strong><p data-i18n="footer.line">看懂图的表达，找到自己的画法。</p></div><div class="footer-note"><span data-i18n="footer.source">图例来自《图片审美积累》系列文档</span><br><button id="about-footer" class="text-button" type="button" data-i18n="footer.about">收录说明与来源</button><span class="footer-dot">·</span><a href="https://github.com/qwdwqfwq/topconf-paper-figure-gallery" target="_blank" rel="noopener noreferrer">Based on Top-Conf Figure Gallery ↗</a></div></div></footer>
 </main>
@@ -119,8 +115,8 @@
 </div>
 <div id="about-modal" class="about-modal" hidden><div class="lightbox-backdrop" data-close="about"></div><section class="about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title"><button id="about-close" class="icon-button about-close" type="button" aria-label="关闭说明"><svg class="icon"><use href="#i-close"/></svg></button><p class="eyebrow">ABOUT THE COLLECTION</p><h2 id="about-title" data-i18n="about.title">科研绘图灵感，来自真实图例。</h2><p data-i18n="about.intro">这里关注科研图如何组织信息、呈现关系与讲述研究。概念示意、机制图、系统发育树、多面板结果和环形综述，都可以成为下一张图的起点。</p><div class="about-block"><h3 data-i18n="about.collectionTitle">这一版收录了什么</h3><p data-i18n="about.collection">图库共 82 张图例，收录 23 篇论文的图例和网络参考图。点击图片可查看出处、已核对的许可，以及有编号的矢量 PPT 素材联系方式。</p></div><div class="about-block"><h3 data-i18n="about.useTitle">怎么找到灵感</h3><p data-i18n="about.use">按学科找到相近语境，按图形类型找到表达结构，按设计亮点观察细节。点击图片查看完整图例与来源；用收藏积累自己的参考。筛选状态与单张图例都可通过链接分享。</p></div><div class="about-block"><h3 data-i18n="about.creditTitle">代码与图片来源</h3><p data-i18n="about.credit">本站基于 Top-Conf Figure Gallery 的 MIT 开源代码独立改编，调整了品牌、界面、分类和图片数据。图片的权利归原作者或出版方；许可的原始记录与已核对结果在详情中区分标注。</p><div class="about-links"><a href="https://github.com/qwdwqfwq/topconf-paper-figure-gallery" target="_blank" rel="noopener noreferrer">Top-Conf Figure Gallery ↗</a><a href="LICENSE" target="_blank" rel="noopener">MIT License ↗</a><a href="NOTICE.md" target="_blank" rel="noopener">Original notice ↗</a></div></div><p class="small-note" data-i18n="saved.local">收藏保存在当前浏览器中。</p></section></div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="assets/figures.js?v=1796136588"></script>
-<script src="assets/app.js?v=1796136588"></script>
-<script src="assets/update.js?v=1796136588" defer></script>
+<script src="assets/figures.js?v=1796137412"></script>
+<script src="assets/app.js?v=1796137412"></script>
+<script src="assets/update.js?v=1796137412" defer></script>
 </body>
 </html>

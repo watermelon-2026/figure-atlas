@@ -37,10 +37,9 @@
   const state = {domain:"all",kind:"all",tag:"all",q:"",sort:"curated",view:"all"};
   const curated = ["fig-45","fig-46","fig-47","fig-48","fig-49","fig-50","fig-51","fig-52","fig-53","fig-54","fig-55","fig-56","fig-57","fig-58","fig-59","fig-60","fig-61","fig-62","fig-63","fig-64","fig-65","fig-66","fig-67","fig-68","fig-69","fig-70","fig-71","fig-72","fig-73","fig-74","fig-75","fig-76","fig-77","fig-78","fig-79","fig-80","fig-81","fig-82","fig-44","fig-39","fig-40","fig-41","fig-42","fig-43","fig-29","fig-30","fig-31","fig-32","fig-33","fig-34","fig-35","fig-36","fig-37","fig-38","fig-12","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03","fig-11","fig-05","fig-08","fig-09","fig-02","fig-01"];
   let filtered=[], shown=0, currentId=null, opener=null, aboutOpener=null, lazyIO=null;
-  let webFiltered=[], webExpanded=false;
   const PAGE=24, gallery=$("#gallery"), lb=$("#lightbox"), about=$("#about-modal");
-  const webCollection=$("#web-collection"), webToggle=$("#web-collection-toggle");
-  const webContent=$("#web-collection-content"), webGallery=$("#web-gallery");
+  const webToggle=$("#nav-web-collection"), webGallery=$("#web-gallery");
+  const groupWebLast=()=>state.view==="all"&&state.sort==="curated";
   const desktopMedia=typeof window.matchMedia==="function"?window.matchMedia("(min-width:981px)"):null;
   const scrollRoot=()=>desktopMedia?.matches?$("#main"):null;
   let pageIO=null;
@@ -65,7 +64,11 @@
     const l=list.slice();
     if(state.sort==="title")l.sort((a,b)=>(a.paperTitle||title(a)).localeCompare(b.paperTitle||title(b)));
     else if(state.sort==="document")l.sort((a,b)=>a.order-b.order);
-    else { const rank=f=>{const i=curated.indexOf(f.id);return i<0?curated.length+f.order:i;};l.sort((a,b)=>rank(a)-rank(b)); }
+    else {
+      const rank=f=>{const i=curated.indexOf(f.id);return i<0?curated.length+f.order:i;};
+      const webLast=groupWebLast();
+      l.sort((a,b)=>(webLast?Number(isWebFigure(a))-Number(isWebFigure(b)):0)||rank(a)-rank(b));
+    }
     return l;
   }
   function makeChips(containerId,key,catalog) {
@@ -81,7 +84,8 @@
     $("#search").value=state.q;$("#clear-search").hidden=!state.q;$("#sort").value=state.sort;
     const web=state.view===WEB_COLLECTION;
     $("#academic-filters").hidden=web;
-    $("#web-collection-count").textContent=webFiltered.length;
+    webToggle.setAttribute("aria-pressed",String(web));
+    $("#web-collection-count").textContent=webFigures.length;
     $("#nav-explore").classList.toggle("active",state.view==="all");$("#nav-explore").setAttribute("aria-pressed",String(state.view==="all"));
     $("#nav-saved").classList.toggle("active",state.view==="saved");$("#nav-saved").setAttribute("aria-pressed",String(state.view==="saved"));
     $("#gallery-heading").textContent=t(web?"gallery.web":state.view==="saved"?"gallery.saved":"gallery.all");
@@ -124,31 +128,25 @@
     container.insertAdjacentHTML("beforeend",items.map(cardHtml).join(""));
     container.querySelectorAll(".card-img:not([data-wired])").forEach(img=>{img.dataset.wired="1";wireImg(img);});
   }
-  function syncWebCollection() {
-    const available=state.view==="all"&&webFigures.length>0&&shown>=filtered.length;
-    webCollection.hidden=!available;
-    webToggle.setAttribute("aria-expanded",String(webExpanded));
-    webContent.hidden=!webExpanded;
-    if(!available||!webExpanded)return;
-    if(!webGallery.childElementCount)appendCards(webGallery,webFiltered);
-    $("#web-collection-empty").hidden=webFiltered.length>0;
-  }
   function appendChunk() {
     const slice=filtered.slice(shown,shown+PAGE);
-    appendCards(gallery,slice);
+    const group=groupWebLast();
+    const web=group?slice.filter(isWebFigure):[];
+    const main=group?slice.filter(f=>!isWebFigure(f)):slice;
+    if(main.length)appendCards(gallery,main);
+    // A separate grid keeps web cards below every paper card on wide screens.
+    if(web.length){webGallery.hidden=false;appendCards(webGallery,web);}
     shown+=slice.length;
     const atEnd=shown>=filtered.length;
     $("#sentinel").hidden=atEnd;
     $("#end-hint").hidden=!atEnd||!filtered.length;
     $("#end-hint").textContent=t("end",{n:filtered.length});
-    syncWebCollection();
   }
   function render(updateUrl=true) {
     if(lazyIO){lazyIO.disconnect();lazyIO=null;}
-    const catalog=state.view==="all"?academicFigures:state.view===WEB_COLLECTION?webFigures:figures;
+    const catalog=state.view===WEB_COLLECTION?webFigures:figures;
     filtered=sorted(catalog.filter(matches));
-    webFiltered=state.view==="all"?sorted(webFigures.filter(matchesSearch)):[];
-    gallery.replaceChildren();webGallery.replaceChildren();shown=0;
+    gallery.replaceChildren();webGallery.replaceChildren();webGallery.hidden=true;shown=0;
     $("#empty").hidden=filtered.length>0;$("#result-count").textContent=t("count",{n:filtered.length,total:catalog.length});
     syncUi();appendChunk();if(updateUrl){if(scrollRoot())$("#main").scrollTop=0;writeUrl("replaceState",location.hash);}
   }
@@ -192,7 +190,6 @@
   }
   function navigationFigures() {
     if(filtered.some(f=>f.id===currentId))return filtered;
-    if(webExpanded&&webFiltered.some(f=>f.id===currentId))return webFiltered;
     const current=figures.find(f=>f.id===currentId);
     return sorted(current&&isWebFigure(current)?webFigures:academicFigures);
   }
@@ -288,7 +285,7 @@
     const focus=document.activeElement;document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}area.remove();focus?.focus({preventScroll:true});return ok;
   }
   function resetFilters() {state.domain=state.kind=state.tag="all";state.q="";render();}
-  function setView(view) {state.view=view;webExpanded=false;state.domain=state.kind=state.tag="all";state.q="";render();}
+  function setView(view) {state.view=view;state.domain=state.kind=state.tag="all";state.q="";render();}
   function localize() {
     document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.title=lang==="zh"?"科研绘图灵感库 · Figure Atlas":"Figure Atlas · Scientific Figure Inspiration";
     document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
@@ -310,10 +307,7 @@
   $("#sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
   $("#reset-filters").addEventListener("click",resetFilters);$("#reset-all").addEventListener("click",()=>{state.view="all";resetFilters();});
   $("#nav-explore").addEventListener("click",()=>setView("all"));$("#nav-saved").addEventListener("click",()=>setView("saved"));
-  webToggle.addEventListener("click",()=>{
-    webExpanded=!webExpanded;
-    syncWebCollection();
-  });
+  webToggle.addEventListener("click",()=>setView(state.view===WEB_COLLECTION?"all":WEB_COLLECTION));
   $("#random-figure").addEventListener("click",()=>{if(!filtered.length){toast(t("noResults"));return;}const candidates=filtered.length>1?filtered.filter(f=>f.id!==currentId):filtered;openFigure(candidates[Math.floor(Math.random()*candidates.length)].id);});
   $("#about-open").addEventListener("click",openAbout);$("#about-footer").addEventListener("click",openAbout);$("#about-close").addEventListener("click",closeAbout);
   $("#lb-close").addEventListener("click",()=>closeFigure());$("#lb-prev").addEventListener("click",()=>navigateFigure(-1));$("#lb-next").addEventListener("click",()=>navigateFigure(1));
