@@ -12,6 +12,7 @@
   const VECTOR_EMAIL = "lycgosh@stu.xmu.edu.cn";
   const isWebFigure = f => f.collection === WEB_COLLECTION;
   const academicFigures = figures.filter(f=>!isWebFigure(f));
+  const webFigures = figures.filter(isWebFigure);
   const collectionStats = { figures:figures.length, papers:new Set(figures.map(f=>f.doi||f.paperTitle).filter(Boolean)).size };
   const DOMAINS = { plant:["植物科学","Plant science"], evolution:["演化生物学","Evolution"], biomedical:["生物医学","Biomedicine"], microbiology:["微生物学","Microbiology"], ecology:["生态与环境","Ecology & environment"], computational:["计算与方法","Computational methods"], energy:["能源与交通","Energy & transport"], materials:["材料与化学","Materials & chemistry"] };
   const KINDS = { mechanism:["概念与机制","Concepts & mechanisms"], pipeline:["流程与框架","Pipelines & frameworks"], phylogeny:["系统发育与分类","Phylogeny & classification"], radial:["环形综述","Radial reviews"], multipanel:["多面板结果","Multi-panel results"], comparison:["对比叙事","Comparative narratives"], sankey:["桑基与流向图","Sankey & flow diagrams"], radar:["雷达图","Radar charts"], map:["地图与空间表达","Maps & spatial views"], distribution:["分布与直方图","Distributions & histograms"], scatter:["散点与趋势图","Scatter & trend plots"], heatmap:["热图与矩阵","Heatmaps & matrices"], donut:["环形与饼图","Donut & pie charts"], plot3d:["三维图","3D plots"] };
@@ -36,7 +37,10 @@
   const state = {domain:"all",kind:"all",tag:"all",q:"",sort:"curated",view:"all"};
   const curated = ["fig-45","fig-46","fig-47","fig-48","fig-49","fig-50","fig-51","fig-52","fig-53","fig-54","fig-55","fig-56","fig-57","fig-58","fig-59","fig-60","fig-61","fig-62","fig-63","fig-64","fig-65","fig-66","fig-67","fig-68","fig-69","fig-70","fig-71","fig-72","fig-73","fig-74","fig-75","fig-76","fig-77","fig-78","fig-79","fig-80","fig-81","fig-82","fig-44","fig-39","fig-40","fig-41","fig-42","fig-43","fig-29","fig-30","fig-31","fig-32","fig-33","fig-34","fig-35","fig-36","fig-37","fig-38","fig-12","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03","fig-11","fig-05","fig-08","fig-09","fig-02","fig-01"];
   let filtered=[], shown=0, currentId=null, opener=null, aboutOpener=null, lazyIO=null;
+  let webFiltered=[], webExpanded=false;
   const PAGE=24, gallery=$("#gallery"), lb=$("#lightbox"), about=$("#about-modal");
+  const webCollection=$("#web-collection"), webToggle=$("#web-collection-toggle");
+  const webContent=$("#web-collection-content"), webGallery=$("#web-gallery");
   const desktopMedia=typeof window.matchMedia==="function"?window.matchMedia("(min-width:981px)"):null;
   const scrollRoot=()=>desktopMedia?.matches?$("#main"):null;
   let pageIO=null;
@@ -44,18 +48,18 @@
   /* Filter/search behavior adapted from the original gallery; labels cover research disciplines. */
   function matches(f) {
     const web=isWebFigure(f);
-    if(state.view===WEB_COLLECTION&&!web)return false;
     if(web&&(state.domain!=="all"||state.kind!=="all"||state.tag!=="all"))return false;
     if(state.domain!=="all"&&!f.domains.includes(state.domain))return false;
     if(state.kind!=="all"&&f.kind!==state.kind)return false;
     if(state.tag!=="all"&&!f.tags.includes(state.tag))return false;
     if(state.view==="saved"&&!saved.has(f.id))return false;
-    if(state.q) {
-      const webTerms=web?[I18N.zh["gallery.web"],I18N.en["gallery.web"],"网络图例 flowchart workflow framework templates"]:[];
-      const hay=[f.title,f.titleEn,f.paperTitle,f.journal,f.authorCredit,f.sourcePlatform,f.sourceAuthor,f.sourceAuthorId,f.computerFileCode,f.sourceDocument,f.doi,f.paperCode,f.figureRef,f.figureRefZh,f.reason,f.reasonEn,f.observation,f.observationEn,f.note,...f.domains.flatMap(d=>DOMAINS[d]),...KINDS[f.kind],...f.tags.flatMap(k=>[...TAGS[k],TAG_ALIASES[k]]),...webTerms].filter(Boolean).join(" ").toLowerCase();
-      if(!state.q.toLowerCase().split(/\s+/).every(token=>hay.includes(token)))return false;
-    }
-    return true;
+    return matchesSearch(f);
+  }
+  function matchesSearch(f) {
+    if(!state.q)return true;
+    const webTerms=isWebFigure(f)?[I18N.zh["gallery.web"],I18N.en["gallery.web"],"网络图例 flowchart workflow framework templates"]:[];
+    const hay=[f.title,f.titleEn,f.paperTitle,f.journal,f.authorCredit,f.sourcePlatform,f.sourceAuthor,f.sourceAuthorId,f.computerFileCode,f.sourceDocument,f.doi,f.paperCode,f.figureRef,f.figureRefZh,f.reason,f.reasonEn,f.observation,f.observationEn,f.note,...f.domains.flatMap(d=>DOMAINS[d]),...KINDS[f.kind],...f.tags.flatMap(k=>[...TAGS[k],TAG_ALIASES[k]]),...webTerms].filter(Boolean).join(" ").toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(token=>hay.includes(token));
   }
   function sorted(list) {
     const l=list.slice();
@@ -77,8 +81,7 @@
     $("#search").value=state.q;$("#clear-search").hidden=!state.q;$("#sort").value=state.sort;
     const web=state.view===WEB_COLLECTION;
     $("#academic-filters").hidden=web;
-    $("#nav-web-collection").setAttribute("aria-pressed",String(web));
-    $("#web-collection-count").textContent=figures.length-academicFigures.length;
+    $("#web-collection-count").textContent=webFiltered.length;
     $("#nav-explore").classList.toggle("active",state.view==="all");$("#nav-explore").setAttribute("aria-pressed",String(state.view==="all"));
     $("#nav-saved").classList.toggle("active",state.view==="saved");$("#nav-saved").setAttribute("aria-pressed",String(state.view==="saved"));
     $("#gallery-heading").textContent=t(web?"gallery.web":state.view==="saved"?"gallery.saved":"gallery.all");
@@ -117,17 +120,36 @@
       lazyIO.observe(img);
     } else load();
   }
+  function appendCards(container, items) {
+    container.insertAdjacentHTML("beforeend",items.map(cardHtml).join(""));
+    container.querySelectorAll(".card-img:not([data-wired])").forEach(img=>{img.dataset.wired="1";wireImg(img);});
+  }
+  function syncWebCollection() {
+    const available=state.view==="all"&&webFigures.length>0&&shown>=filtered.length;
+    webCollection.hidden=!available;
+    webToggle.setAttribute("aria-expanded",String(webExpanded));
+    webContent.hidden=!webExpanded;
+    if(!available||!webExpanded)return;
+    if(!webGallery.childElementCount)appendCards(webGallery,webFiltered);
+    $("#web-collection-empty").hidden=webFiltered.length>0;
+  }
   function appendChunk() {
     const slice=filtered.slice(shown,shown+PAGE);
-    gallery.insertAdjacentHTML("beforeend",slice.map(cardHtml).join(""));shown+=slice.length;
-    gallery.querySelectorAll(".card-img:not([data-wired])").forEach(img=>{img.dataset.wired="1";wireImg(img);});
-    $("#sentinel").hidden=shown>=filtered.length;
-    $("#end-hint").hidden=!filtered.length;$("#end-hint").textContent=t("end",{n:filtered.length});
+    appendCards(gallery,slice);
+    shown+=slice.length;
+    const atEnd=shown>=filtered.length;
+    $("#sentinel").hidden=atEnd;
+    $("#end-hint").hidden=!atEnd||!filtered.length;
+    $("#end-hint").textContent=t("end",{n:filtered.length});
+    syncWebCollection();
   }
   function render(updateUrl=true) {
     if(lazyIO){lazyIO.disconnect();lazyIO=null;}
-    filtered=sorted(figures.filter(matches));gallery.innerHTML="";shown=0;
-    $("#empty").hidden=filtered.length>0;$("#result-count").textContent=t("count",{n:filtered.length,total:figures.length});
+    const catalog=state.view==="all"?academicFigures:state.view===WEB_COLLECTION?webFigures:figures;
+    filtered=sorted(catalog.filter(matches));
+    webFiltered=state.view==="all"?sorted(webFigures.filter(matchesSearch)):[];
+    gallery.replaceChildren();webGallery.replaceChildren();shown=0;
+    $("#empty").hidden=filtered.length>0;$("#result-count").textContent=t("count",{n:filtered.length,total:catalog.length});
     syncUi();appendChunk();if(updateUrl){if(scrollRoot())$("#main").scrollTop=0;writeUrl("replaceState",location.hash);}
   }
   function setupPageObserver() {
@@ -168,7 +190,12 @@
     state.view=view===WEB_COLLECTION||p.get("h")===WEB_COLLECTION?WEB_COLLECTION:view==="saved"?"saved":"all";
     if(state.view===WEB_COLLECTION)state.domain=state.kind=state.tag="all";
   }
-  function navigationFigures() { return filtered.some(f=>f.id===currentId)?filtered:sorted(figures); }
+  function navigationFigures() {
+    if(filtered.some(f=>f.id===currentId))return filtered;
+    if(webExpanded&&webFiltered.some(f=>f.id===currentId))return webFiltered;
+    const current=figures.find(f=>f.id===currentId);
+    return sorted(current&&isWebFigure(current)?webFigures:academicFigures);
+  }
   function figureLink(f) {
     const figure=new URL("./",location.href);
     figure.hash="f="+f.id;
@@ -261,7 +288,7 @@
     const focus=document.activeElement;document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}area.remove();focus?.focus({preventScroll:true});return ok;
   }
   function resetFilters() {state.domain=state.kind=state.tag="all";state.q="";render();}
-  function setView(view) {state.view=view;state.domain=state.kind=state.tag="all";state.q="";render();}
+  function setView(view) {state.view=view;webExpanded=false;state.domain=state.kind=state.tag="all";state.q="";render();}
   function localize() {
     document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.title=lang==="zh"?"科研绘图灵感库 · Figure Atlas":"Figure Atlas · Scientific Figure Inspiration";
     document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
@@ -283,7 +310,10 @@
   $("#sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
   $("#reset-filters").addEventListener("click",resetFilters);$("#reset-all").addEventListener("click",()=>{state.view="all";resetFilters();});
   $("#nav-explore").addEventListener("click",()=>setView("all"));$("#nav-saved").addEventListener("click",()=>setView("saved"));
-  $("#nav-web-collection").addEventListener("click",()=>setView(state.view===WEB_COLLECTION?"all":WEB_COLLECTION));
+  webToggle.addEventListener("click",()=>{
+    webExpanded=!webExpanded;
+    syncWebCollection();
+  });
   $("#random-figure").addEventListener("click",()=>{if(!filtered.length){toast(t("noResults"));return;}const candidates=filtered.length>1?filtered.filter(f=>f.id!==currentId):filtered;openFigure(candidates[Math.floor(Math.random()*candidates.length)].id);});
   $("#about-open").addEventListener("click",openAbout);$("#about-footer").addEventListener("click",openAbout);$("#about-close").addEventListener("click",closeAbout);
   $("#lb-close").addEventListener("click",()=>closeFigure());$("#lb-prev").addEventListener("click",()=>navigateFigure(-1));$("#lb-next").addEventListener("click",()=>navigateFigure(1));
