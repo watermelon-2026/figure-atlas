@@ -37,12 +37,13 @@
   const state = {domain:"all",kind:"all",tag:"all",q:"",sort:"curated",view:"all"};
   const curated = [
     "fig-39","fig-12","fig-18","fig-19","fig-25",
-    "fig-45","fig-46","fig-47","fig-48","fig-49","fig-50","fig-51","fig-52","fig-53","fig-54","fig-55","fig-56",
-    "fig-57","fig-58","fig-59","fig-60","fig-61","fig-62","fig-63","fig-64","fig-65","fig-66","fig-67","fig-68",
-    "fig-69","fig-70","fig-71","fig-72","fig-73","fig-74","fig-75","fig-76","fig-77","fig-78","fig-79","fig-80",
-    "fig-81","fig-82","fig-44","fig-40","fig-41","fig-42","fig-43","fig-29","fig-30","fig-31","fig-32","fig-33",
-    "fig-34","fig-35","fig-36","fig-37","fig-38","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03",
-    "fig-11","fig-05","fig-08","fig-09","fig-02","fig-01"
+    "fig-69","fig-72","fig-76","fig-77","fig-50","fig-68",
+    "fig-45","fig-46","fig-47","fig-48","fig-49","fig-51","fig-52","fig-53","fig-54","fig-55","fig-56","fig-57",
+    "fig-58","fig-59","fig-60","fig-61","fig-62","fig-63","fig-64","fig-65","fig-66","fig-67","fig-70","fig-71",
+    "fig-73","fig-74","fig-75","fig-78","fig-79","fig-80","fig-81","fig-82",
+    "fig-44","fig-40","fig-41","fig-42","fig-43","fig-29","fig-30","fig-31","fig-32","fig-33","fig-34","fig-35",
+    "fig-36","fig-37","fig-38","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03","fig-11","fig-05",
+    "fig-08","fig-09","fig-02","fig-01"
   ];
   const curatedLast = "fig-15";
   let filtered=[], shown=0, currentId=null, opener=null, aboutOpener=null, lazyIO=null;
