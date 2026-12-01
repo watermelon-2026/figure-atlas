@@ -1883,5 +1883,50 @@ window.FIGURES = [
     "height": 821,
     "thumbnail": "images/thumb-43.webp",
     "downloadName": "FigureAtlas_fig-43.png"
+  },
+  {
+    "id": "fig-44",
+    "image": "images/neutrophil-discovery-figure-1.png",
+    "sourceDocument": "出版社图 1 · Review of neutrophil discovery and development",
+    "sourceImageSha256": "98a35d65de9971bc77c6d491835ca2d4822de034152a16ef41f9d73523a0d057",
+    "reason": "环形时间轴与里程碑图标的结合",
+    "reasonEn": "Combining a circular timeline with icons for research milestones",
+    "doi": "10.1038/s41392-024-02049-y",
+    "doiVerified": true,
+    "paperTitle": "Neutrophil diversity and function in health and disease",
+    "authorCredit": "Fengyuan Zhang et al.",
+    "journal": "Signal Transduction and Targeted Therapy",
+    "year": 2024,
+    "licenseKind": "cc-by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseNote": "CC BY 4.0（署名）。© 2024 作者。",
+    "licenseNoteEn": "CC BY 4.0 (Attribution). © 2024 The Author(s).",
+    "licenseSource": "https://www.nature.com/articles/s41392-024-02049-y#rightslink",
+    "licenseVerified": true,
+    "verifiedAt": "2026-12-01",
+    "figureRef": "Fig. 1",
+    "figureRefZh": "图 1",
+    "paper": "https://doi.org/10.1038/s41392-024-02049-y",
+    "title": "中性粒细胞研究史：环形时间轴",
+    "titleEn": "The history of neutrophil research as a circular timeline",
+    "kind": "radial",
+    "domains": [
+      "biomedical"
+    ],
+    "tags": [
+      "layout",
+      "palette",
+      "illustration",
+      "hierarchy"
+    ],
+    "observation": "以中性粒细胞为视觉中心，用三种浅色区分研究阶段。外圈分栏排布年代和发现，再用虚线将关键里程碑连到肖像或图标。",
+    "observationEn": "A neutrophil anchors the layout, while three light colors separate phases of research. The outer ring pairs dates with discoveries, and dotted leads connect milestones to portraits or icons.",
+    "order": 44,
+    "width": 2000,
+    "height": 1896,
+    "thumbnail": "images/thumb-44.webp",
+    "downloadName": "FigureAtlas_fig-44.png",
+    "note": "图注署名：Figure created with BioRender.com。出版社原图未改动。",
+    "noteEn": "Original figure credit: Figure created with BioRender.com. Publisher image reproduced without changes."
   }
 ];
