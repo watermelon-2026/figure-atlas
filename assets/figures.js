@@ -1936,9 +1936,8 @@ window.FIGURES = [
     "titleEn": "Branching tree framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "细曲线从同一个底座长出，连接不同层级的节点。",
     "observationEn": "Fine curved branches connect nodes to a common base.",
     "sourceType": "web",
@@ -1962,9 +1961,8 @@ window.FIGURES = [
     "titleEn": "Four-color branching roadmap",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "四条彩色主枝从共同起点分出，细枝补充各路线的内容。",
     "observationEn": "Four colored branches start together, with smaller branches for details.",
     "sourceType": "web",
@@ -1988,9 +1986,8 @@ window.FIGURES = [
     "titleEn": "Stacked-disc roadmap",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "纵向箭头穿过多层圆盘，连接各层并列模块。",
     "observationEn": "A vertical arrow links rows of modules across stacked discs.",
     "sourceType": "web",
@@ -2014,9 +2011,8 @@ window.FIGURES = [
     "titleEn": "Curved many-to-many relationship diagram",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "由左及右的曲线连接分组标题与右侧条目。",
     "observationEn": "Curves link group labels on the left to entries on the right.",
     "sourceType": "web",
@@ -2040,9 +2036,8 @@ window.FIGURES = [
     "titleEn": "Semicircular sector framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "同心半圆分出多个扇区，让并列主题共享中心。",
     "observationEn": "Concentric semicircles divide related topics into sectors around a shared center.",
     "sourceType": "web",
@@ -2066,9 +2061,8 @@ window.FIGURES = [
     "titleEn": "Vertical linked-ring workflow",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三层椭圆流程用两侧箭头连接，并在底部收束。",
     "observationEn": "Side arrows link three oval stages and bring them together at the bottom.",
     "sourceType": "web",
@@ -2092,9 +2086,8 @@ window.FIGURES = [
     "titleEn": "Rising gradient tiers",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三层椭圆用不同浅色区分，中央箭头强调递进。",
     "observationEn": "Pastel colors separate three oval tiers, with a central arrow showing progression.",
     "sourceType": "web",
@@ -2118,9 +2111,8 @@ window.FIGURES = [
     "titleEn": "Horizontal steps with annotations",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "上排保留紧凑的流程线，下排用图标安置补充说明。",
     "observationEn": "A compact sequence runs along the top, with icons and notes below.",
     "sourceType": "web",
@@ -2144,9 +2136,8 @@ window.FIGURES = [
     "titleEn": "Three-color radial framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三色内环把外围圆形节点分组，中心保留总主题。",
     "observationEn": "Three colors group the outer nodes while the center holds the main topic.",
     "sourceType": "web",
@@ -2170,9 +2161,8 @@ window.FIGURES = [
     "titleEn": "Concentric circles with mirrored branches",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "同心圆突出核心，左右对称节点组织并列内容。",
     "observationEn": "Concentric circles emphasize the core; mirrored branches organize related content.",
     "sourceType": "web",
@@ -2196,9 +2186,8 @@ window.FIGURES = [
     "titleEn": "Triangular cycle framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三个角点之间用大箭头指示方向，角点内再分层。",
     "observationEn": "Large arrows set the direction between three corners, each with its own layers.",
     "sourceType": "web",
@@ -2222,9 +2211,8 @@ window.FIGURES = [
     "titleEn": "Horizontal workflow with layered stages",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "重复的弧形层沿一条轴排列，左右分别放置输入和结果。",
     "observationEn": "Repeated curved layers follow one axis between inputs and outputs.",
     "sourceType": "web",
@@ -2248,9 +2236,8 @@ window.FIGURES = [
     "titleEn": "Isometric modular framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "多个立体小模块围绕中心，连接线区分不同关系。",
     "observationEn": "Isometric blocks frame the center, with different connections marked by lines.",
     "sourceType": "web",
@@ -2274,9 +2261,8 @@ window.FIGURES = [
     "titleEn": "Three-column modules with feedback",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三色模块共享上下输入与汇总区，回路画在外围。",
     "observationEn": "Three colored columns share inputs and an output area, with feedback outside.",
     "sourceType": "web",
@@ -2298,9 +2284,8 @@ window.FIGURES = [
     "titleEn": "Platform-mediated cultural resonance model",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "用横向色带分层，把反馈、参与和传播结构串在同一框架内。",
     "observationEn": "Horizontal color bands connect feedback, participation, and transmission.",
     "sourceType": "web",
@@ -2321,9 +2306,8 @@ window.FIGURES = [
     "titleEn": "Research approach, content and methods",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "左侧过程、中央研究内容和右侧方法逐行对应。",
     "observationEn": "Research stages, content, and methods line up across three columns.",
     "sourceType": "web",
@@ -2345,9 +2329,8 @@ window.FIGURES = [
     "titleEn": "Layers from research question to outputs",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "左侧竖轴标明推进顺序，中央分栏并列同一层的任务。",
     "observationEn": "The left axis shows progression while columns group parallel tasks.",
     "sourceType": "web",
@@ -2369,9 +2352,8 @@ window.FIGURES = [
     "titleEn": "Three-column research roadmap",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "用连续的横向箭头串起三个主色模块，便于区分输入、过程和结果。",
     "observationEn": "Horizontal arrows connect three colored blocks for inputs, process, and outputs.",
     "sourceType": "web",
@@ -2393,9 +2375,8 @@ window.FIGURES = [
     "titleEn": "Circular nodes with side modules",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "环形结构居中，左右列表承载细节，外框串起全图。",
     "observationEn": "A central ring anchors two side lists, with an outer frame connecting them.",
     "sourceType": "web",
@@ -2419,9 +2400,8 @@ window.FIGURES = [
     "titleEn": "Grouped inputs converging toward an output",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "左侧条目进入中央分组，再汇入右侧的纵向输出。",
     "observationEn": "Entries feed into a central group before converging on the right.",
     "sourceType": "web",
@@ -2445,9 +2425,8 @@ window.FIGURES = [
     "titleEn": "Triangular relationships with three outputs",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三角形展示中央关系，两侧模块承接输入，底部图标区分三项输出。",
     "observationEn": "A triangle organizes the central relations; side modules and bottom icons show inputs and outputs.",
     "sourceType": "web",
@@ -2469,9 +2448,8 @@ window.FIGURES = [
     "titleEn": "Four modules around a central loop",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "四个彩色说明区围绕中心节点，上下粗箭头提示阅读顺序。",
     "observationEn": "Four colored groups surround one node, with bold arrows above and below.",
     "sourceType": "web",
@@ -2493,9 +2471,8 @@ window.FIGURES = [
     "titleEn": "Layered discs connected by rising arrows",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "层叠椭圆承载不同层级，粗箭头提示由下至上的关系。",
     "observationEn": "Stacked ellipses hold distinct layers, and bold arrows show the upward flow.",
     "sourceType": "web",
@@ -2519,9 +2496,8 @@ window.FIGURES = [
     "titleEn": "Floating layered pyramid",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "逐层缩小的立体平面呈现层级，悬空间隔保留标注空间。",
     "observationEn": "Progressively smaller planes show hierarchy; gaps leave room for labels.",
     "sourceType": "web",
@@ -2545,9 +2521,8 @@ window.FIGURES = [
     "titleEn": "Four-tier step pyramid",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "将四层内容放入同一三角形，旁侧彩色短条对齐分层说明。",
     "observationEn": "Four tiers share a triangular silhouette; side labels align to each one.",
     "sourceType": "web",
@@ -2571,9 +2546,8 @@ window.FIGURES = [
     "titleEn": "Triangle with an outer cycle",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三角顶点与中心分担主信息，外围环线提示互相连接。",
     "observationEn": "The triangle holds primary nodes, with an outer loop showing their connections.",
     "sourceType": "web",
@@ -2597,9 +2571,8 @@ window.FIGURES = [
     "titleEn": "Five-color rotating-arrow cycle",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "五段弧形箭头围绕一个中心，说明标签放在外围。",
     "observationEn": "Five curved arrows rotate around one center, with annotations outside.",
     "sourceType": "web",
@@ -2623,9 +2596,8 @@ window.FIGURES = [
     "titleEn": "Pentagonal sector framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "中心五边形向外分出五块说明区，用不同色块区分。",
     "observationEn": "Five colored regions extend outward from a central pentagon.",
     "sourceType": "web",
@@ -2649,9 +2621,8 @@ window.FIGURES = [
     "titleEn": "Three-circle overlap framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三个圆保留各自空间，同时把共同内容放进交叠区。",
     "observationEn": "Three circles retain separate spaces while overlaps show shared content.",
     "sourceType": "web",
@@ -2675,9 +2646,8 @@ window.FIGURES = [
     "titleEn": "Two-way arcs and branch nodes",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "双向弧线围住中心，两端节点接出补充信息。",
     "observationEn": "Opposing arcs enclose the center, while end nodes branch into details.",
     "sourceType": "web",
@@ -2701,9 +2671,8 @@ window.FIGURES = [
     "titleEn": "Semicircle with a four-step sequence",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "上方扇区呈现并列主题，下方编号卡片展开步骤。",
     "observationEn": "Upper sectors show related topics; numbered cards below lay out the steps.",
     "sourceType": "web",
@@ -2727,9 +2696,8 @@ window.FIGURES = [
     "titleEn": "Double-turn S-shaped workflow",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "连续的 S 形带连接两块说明区，并标出转向。",
     "observationEn": "A continuous S-shaped band connects two groups and marks each turn.",
     "sourceType": "web",
@@ -2753,9 +2721,8 @@ window.FIGURES = [
     "titleEn": "Six-step workflow on an arrow axis",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "六组内容交错分布在统一主轴上下，编号帮助定位步骤。",
     "observationEn": "Six numbered groups alternate above and below a single arrow axis.",
     "sourceType": "web",
@@ -2779,9 +2746,8 @@ window.FIGURES = [
     "titleEn": "Three-part radial framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "三个扇区按颜色分组，径向连接把主题延伸到外圈。",
     "observationEn": "Three colored sectors connect their themes with outer nodes.",
     "sourceType": "web",
@@ -2805,9 +2771,8 @@ window.FIGURES = [
     "titleEn": "Symmetrical semicircular hierarchy",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "多圈轮廓从中心向外扩展，说明区沿两侧对称排列。",
     "observationEn": "Nested bands extend from the center, with annotations on both sides.",
     "sourceType": "web",
@@ -2831,9 +2796,8 @@ window.FIGURES = [
     "titleEn": "Four-quadrant circular framework",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "四象限、环形箭头和左右节点分开表达分类与流向。",
     "observationEn": "Quadrants, a circular path, and side nodes separate grouping from flow.",
     "sourceType": "web",
@@ -2857,9 +2821,8 @@ window.FIGURES = [
     "titleEn": "Five-tier framework with side inputs",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "五层椭圆沿中轴排布，双侧说明与各层保持对应。",
     "observationEn": "Five ellipses align vertically with notes on both sides.",
     "sourceType": "web",
@@ -2883,9 +2846,8 @@ window.FIGURES = [
     "titleEn": "Three overlapping groups with radial branches",
     "kind": "pipeline",
     "domains": [],
-    "tags": [
-      "web-frameworks"
-    ],
+    "tags": [],
+    "collection": "web-frameworks",
     "observation": "用三色交叠区组织核心关系，再向外引出说明。",
     "observationEn": "Three colored overlaps organize the core, with annotations branching outward.",
     "sourceType": "web",

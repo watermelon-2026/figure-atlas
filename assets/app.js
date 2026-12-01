@@ -8,14 +8,18 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const figures = (window.FIGURES || []).slice();
+  const WEB_COLLECTION = "web-frameworks";
+  const VECTOR_EMAIL = "lycgosh@stu.xmu.edu.cn";
+  const isWebFigure = f => f.collection === WEB_COLLECTION;
+  const academicFigures = figures.filter(f=>!isWebFigure(f));
   const collectionStats = { figures:figures.length, papers:new Set(figures.map(f=>f.doi||f.paperTitle).filter(Boolean)).size };
   const DOMAINS = { plant:["植物科学","Plant science"], evolution:["演化生物学","Evolution"], biomedical:["生物医学","Biomedicine"], microbiology:["微生物学","Microbiology"], ecology:["生态与环境","Ecology & environment"], computational:["计算与方法","Computational methods"], energy:["能源与交通","Energy & transport"], materials:["材料与化学","Materials & chemistry"] };
   const KINDS = { mechanism:["概念与机制","Concepts & mechanisms"], pipeline:["流程与框架","Pipelines & frameworks"], phylogeny:["系统发育与分类","Phylogeny & classification"], radial:["环形综述","Radial reviews"], multipanel:["多面板结果","Multi-panel results"], comparison:["对比叙事","Comparative narratives"], sankey:["桑基与流向图","Sankey & flow diagrams"], radar:["雷达图","Radar charts"], map:["地图与空间表达","Maps & spatial views"], distribution:["分布与直方图","Distributions & histograms"], scatter:["散点与趋势图","Scatter & trend plots"], heatmap:["热图与矩阵","Heatmaps & matrices"], donut:["环形与饼图","Donut & pie charts"], plot3d:["三维图","3D plots"] };
-  const TAGS = { layout:["布局构图","Composition"], palette:["配色","Color"], gradient:["渐变","Gradients"], typography:["字体与文字","Typography"], illustration:["插画元素","Illustrations"], geometry:["几何元素","Geometry"], hierarchy:["信息层级","Hierarchy"], "web-frameworks":["来源于网络的流程与框架图","Web flowcharts and frameworks"] };
-  const TAG_ALIASES = {layout:"layout arrangement 排版",palette:"palette colour 色彩",gradient:"gradient 渐变色",typography:"font text 文字 字体",illustration:"illustration drawing icon 图标",geometry:"geometric cube circle 立方体 圆形",hierarchy:"hierarchy levels 层次","web-frameworks":"网络图例 小红书 flowchart workflow framework templates"};
+  const TAGS = { layout:["布局构图","Composition"], palette:["配色","Color"], gradient:["渐变","Gradients"], typography:["字体与文字","Typography"], illustration:["插画元素","Illustrations"], geometry:["几何元素","Geometry"], hierarchy:["信息层级","Hierarchy"] };
+  const TAG_ALIASES = {layout:"layout arrangement 排版",palette:"palette colour 色彩",gradient:"gradient 渐变色",typography:"font text 文字 字体",illustration:"illustration drawing icon 图标",geometry:"geometric cube circle 立方体 圆形",hierarchy:"hierarchy levels 层次"};
   const I18N = {
-    zh:{"skip":"跳到图库","nav.explore":"浏览灵感","nav.saved":"我的收藏","nav.about":"关于图库","eyebrow":"A FIELD GUIDE TO SCIENTIFIC FIGURES","hero.title":"看一张好图，","hero.accent":"找到下一张的灵感。","hero.desc":"从论文图例和网络参考图中探索布局、配色与视觉叙事，让复杂研究表达得更清楚。","stat.figures":"张图例","stat.papers":"篇论文","stat.types":"类图形","stat.curated":"带着理由，看懂好图","hero.preview":"从细节中发现灵感","search.ph":"搜索图例或关键词…","random":"随机发现","filter.domain":"学科领域","filter.kind":"图形类型","filter.tag":"标签","all":"全部","gallery.all":"全部灵感","gallery.saved":"我的收藏","reset":"清除筛选","sort.label":"排序","sort.curated":"精选顺序","sort.document":"文档顺序","sort.title":"标题 A–Z","loading":"加载更多…","empty.title":"还没有找到匹配的图例","empty.text":"试试减少筛选条件，或换一个关键词。","empty.reset":"查看全部灵感","empty.savedTitle":"从一张好图，开始你的收藏","empty.savedText":"点击图例下方的收藏按钮，积累属于自己的绘图参考。","footer.line":"看懂图的表达，找到自己的画法。","footer.source":"图例来自《图片审美积累》系列文档","footer.about":"收录说明与来源","lb.original":"查看原尺寸图片","lb.reason":"为什么收藏这张图","lb.observe":"绘图观察","lb.design":"标签","lb.source":"来源论文","lb.webSource":"图片来源","lb.webCredit":"来源于小红书博主：{author}（id：{id}）","lb.webUnknown":"图片素材来源于小红书，侵权联系删除","lb.takedownContact":"联系本站（GitHub）","lb.vectorTitle":"矢量 PPT 素材","lb.vectorNumber":"电脑文件编号：{code}","lb.vectorHint":"可凭此编号联系我们获取矢量 PPT 素材。","lb.vectorContact":"联系获取（GitHub）","lb.vectorIssue":"申请矢量 PPT 素材：{code}","lb.takedownIssue":"图片来源或移除请求：{id}","lb.vectorIssueBody":"图例：{figure}\n电脑文件编号：{code}\n\n我想获取这张图的矢量 PPT 素材。","lb.takedownIssueBody":"图例：{figure}\n\n请说明需要更正或移除的内容：","lb.paper":"查看论文","lb.licenseLabel":"许可信息 · 文档记录","lb.save":"收藏灵感","lb.saved":"已收藏","lb.share":"复制链接","download":"下载原图","saved.local":"收藏保存在当前浏览器中。","saved.unavailable":"当前浏览器无法持久保存收藏，刷新后可能丢失。","about.title":"科研绘图灵感，来自真实图例。","about.intro":"这里关注科研图如何组织信息、呈现关系与讲述研究。概念示意、机制图、系统发育树、多面板结果和环形综述，都可以成为下一张图的起点。","about.collectionTitle":"这一版收录了什么","about.collection":"图库共 {figures} 张图例，收录 {papers} 篇论文的图例和网络参考图。点击图片可查看出处、已核对的许可，以及有编号的矢量 PPT 素材联系方式。","about.useTitle":"怎么找到灵感","about.use":"按学科找到相近语境，按图形类型找到表达结构，按设计亮点观察细节。点击图片查看完整图例与来源；用收藏积累自己的参考。筛选状态与单张图例都可通过链接分享。","about.creditTitle":"代码与图片来源","about.credit":"本站基于 Top-Conf Figure Gallery 的 MIT 开源代码独立改编，调整了品牌、界面、分类和图片数据。图片的权利归原作者或出版方；许可的原始记录与已核对结果在详情中区分标注。","count":"{n} / {total} 张图例","end":"已展示 {n} 张灵感 · 看细节，也看整体","noResults":"当前筛选下没有图例","saved.added":"已加入收藏","saved.removed":"已取消收藏","copied":"链接已复制","copyFailed":"复制未完成，请复制地址栏链接。","save":"收藏这张图","unsave":"取消收藏","view":"查看 {title}","prev":"上一张","next":"下一张","close":"关闭","shareFallback":"复制图例链接","reasonLabel":"入选理由","paperCode":"文章编码","lb.licenseVerified":"许可信息 · 已核对出版社","lb.licenseSource":"出版社许可声明","lb.licenseUrl":"许可原文","lb.verifiedAt":"DOI、题目与许可已核对 · {date}"},
-    en:{"skip":"Skip to gallery","nav.explore":"Explore","nav.saved":"Saved","nav.about":"About","eyebrow":"A FIELD GUIDE TO SCIENTIFIC FIGURES","hero.title":"See a good figure.","hero.accent":"Find your next idea.","hero.desc":"Explore composition, color and visual storytelling in paper figures and examples from the web.","stat.figures":"figures","stat.papers":"papers","stat.types":"figure types","stat.curated":"Every figure, a reason to look closer","hero.preview":"Find inspiration in the details","search.ph":"Search figures or keywords…","random":"Surprise me","filter.domain":"Discipline","filter.kind":"Figure type","filter.tag":"Tags","all":"All","gallery.all":"All inspiration","gallery.saved":"Saved figures","reset":"Clear filters","sort.label":"Sort","sort.curated":"Curated order","sort.document":"Document order","sort.title":"Title A–Z","loading":"Loading more…","empty.title":"No matching figures yet","empty.text":"Try fewer filters or a different keyword.","empty.reset":"Explore all figures","empty.savedTitle":"Start with one good figure","empty.savedText":"Use the bookmark button on a figure to build your own collection of references.","footer.line":"Understand the visual. Find your own approach.","footer.source":"Figures from the 图片审美积累 collection","footer.about":"Collection notes & sources","lb.original":"View original-size image","lb.reason":"Original selection note","lb.observe":"Design observation","lb.design":"Tags","lb.source":"Source paper","lb.webSource":"Image source","lb.webCredit":"From Xiaohongshu creator {author} (ID: {id})","lb.webUnknown":"Image sourced from Xiaohongshu. Contact us for rights or removal requests.","lb.takedownContact":"Contact us (GitHub)","lb.vectorTitle":"Vector PowerPoint material","lb.vectorNumber":"File number: {code}","lb.vectorHint":"Contact us with this file number to request the vector PowerPoint material.","lb.vectorContact":"Request material (GitHub)","lb.vectorIssue":"Vector PowerPoint request: {code}","lb.takedownIssue":"Attribution or removal request: {id}","lb.vectorIssueBody":"Figure: {figure}\nFile number: {code}\n\nI would like to request this figure’s vector PowerPoint material.","lb.takedownIssueBody":"Figure: {figure}\n\nPlease describe the attribution correction or removal request:","lb.paper":"Open paper","lb.licenseLabel":"License · as recorded in the document","lb.save":"Save figure","lb.saved":"Saved","lb.share":"Copy link","download":"Download original image","saved.local":"Saved figures stay in this browser.","saved.unavailable":"This browser cannot persist saved figures. They may be lost on refresh.","about.title":"Scientific inspiration, from real figures.","about.intro":"A collection about how research figures organize information, show relationships and tell a story. Mechanisms, phylogenies, results and radial reviews can all be starting points for your next figure.","about.collectionTitle":"What is in this edition","about.collection":"Explore {figures} examples from {papers} papers and the web. Figure details show sources, verified licences, and how to request numbered vector PowerPoint materials.","about.useTitle":"How to find inspiration","about.use":"Find a context by discipline, a structure by figure type and a detail by design focus. Open a figure to see the full image and its source. Bookmark useful references. Filters and individual figures can be shared through their URLs.","about.creditTitle":"Code and image sources","about.credit":"An independent adaptation of the MIT-licensed Top-Conf Figure Gallery with new branding, interface, categories and image data. Image rights remain with the original authors or publishers. Original licence records and verified publisher information are distinguished in the details.","count":"{n} / {total} figures","end":"{n} ideas on display · Look at the details and the whole","noResults":"No figures in the current selection","saved.added":"Figure saved","saved.removed":"Figure removed","copied":"Link copied","copyFailed":"Copy did not complete. Please copy the address-bar link.","save":"Save this figure","unsave":"Unsave this figure","view":"View {title}","prev":"Previous figure","next":"Next figure","close":"Close","shareFallback":"Copy figure link","reasonLabel":"Selection note","paperCode":"Paper code","lb.licenseVerified":"Licence · publisher verified","lb.licenseSource":"Publisher rights statement","lb.licenseUrl":"Read the licence","lb.verifiedAt":"DOI, title and licence verified · {date}"}
+    zh:{"skip":"跳到图库","nav.explore":"浏览灵感","nav.saved":"我的收藏","nav.about":"关于图库","eyebrow":"A FIELD GUIDE TO SCIENTIFIC FIGURES","hero.title":"看一张好图，","hero.accent":"找到下一张的灵感。","hero.desc":"从论文图例和网络参考图中探索布局、配色与视觉叙事，让复杂研究表达得更清楚。","stat.figures":"张图例","stat.papers":"篇论文","stat.types":"类图形","stat.curated":"带着理由，看懂好图","hero.preview":"从细节中发现灵感","search.ph":"搜索图例或关键词…","random":"随机发现","filter.domain":"学科领域","filter.kind":"图形类型","filter.tag":"设计亮点","all":"全部","gallery.all":"全部灵感","gallery.web":"来源于网络的流程与框架图","gallery.saved":"我的收藏","reset":"清除筛选","sort.label":"排序","sort.curated":"精选顺序","sort.document":"文档顺序","sort.title":"标题 A–Z","loading":"加载更多…","empty.title":"还没有找到匹配的图例","empty.text":"试试减少筛选条件，或换一个关键词。","empty.reset":"查看全部灵感","empty.savedTitle":"从一张好图，开始你的收藏","empty.savedText":"点击图例下方的收藏按钮，积累属于自己的绘图参考。","footer.line":"看懂图的表达，找到自己的画法。","footer.source":"图例来自《图片审美积累》系列文档","footer.about":"收录说明与来源","lb.original":"查看原尺寸图片","lb.reason":"为什么收藏这张图","lb.observe":"绘图观察","lb.design":"设计亮点","lb.source":"来源论文","lb.webSource":"图片来源","lb.webCredit":"来源于小红书博主：{author}（id：{id}）","lb.webUnknown":"图片素材来源于小红书，侵权联系删除","lb.takedownContact":"联系本站（GitHub）","lb.vectorTitle":"矢量 PPT 素材","lb.vectorNumber":"电脑文件编号：{code}","lb.vectorHint":"发邮件时请注明此编号，以便获取矢量 PPT 素材。","lb.vectorIssue":"申请矢量 PPT 素材：{code}","lb.takedownIssue":"图片来源或移除请求：{id}","lb.vectorIssueBody":"图例：{figure}\n电脑文件编号：{code}\n\n我想获取这张图的矢量 PPT 素材。","lb.takedownIssueBody":"图例：{figure}\n\n请说明需要更正或移除的内容：","lb.paper":"查看论文","lb.licenseLabel":"许可信息 · 文档记录","lb.save":"收藏灵感","lb.saved":"已收藏","lb.share":"复制链接","download":"下载原图","saved.local":"收藏保存在当前浏览器中。","saved.unavailable":"当前浏览器无法持久保存收藏，刷新后可能丢失。","about.title":"科研绘图灵感，来自真实图例。","about.intro":"这里关注科研图如何组织信息、呈现关系与讲述研究。概念示意、机制图、系统发育树、多面板结果和环形综述，都可以成为下一张图的起点。","about.collectionTitle":"这一版收录了什么","about.collection":"图库共 {figures} 张图例，收录 {papers} 篇论文的图例和网络参考图。点击图片可查看出处、已核对的许可，以及有编号的矢量 PPT 素材联系方式。","about.useTitle":"怎么找到灵感","about.use":"按学科找到相近语境，按图形类型找到表达结构，按设计亮点观察细节。点击图片查看完整图例与来源；用收藏积累自己的参考。筛选状态与单张图例都可通过链接分享。","about.creditTitle":"代码与图片来源","about.credit":"本站基于 Top-Conf Figure Gallery 的 MIT 开源代码独立改编，调整了品牌、界面、分类和图片数据。图片的权利归原作者或出版方；许可的原始记录与已核对结果在详情中区分标注。","count":"{n} / {total} 张图例","end":"已展示 {n} 张灵感 · 看细节，也看整体","noResults":"当前筛选下没有图例","saved.added":"已加入收藏","saved.removed":"已取消收藏","copied":"链接已复制","copyFailed":"复制未完成，请复制地址栏链接。","save":"收藏这张图","unsave":"取消收藏","view":"查看 {title}","prev":"上一张","next":"下一张","close":"关闭","shareFallback":"复制图例链接","reasonLabel":"入选理由","paperCode":"文章编码","lb.licenseVerified":"许可信息 · 已核对出版社","lb.licenseSource":"出版社许可声明","lb.licenseUrl":"许可原文","lb.verifiedAt":"DOI、题目与许可已核对 · {date}"},
+    en:{"skip":"Skip to gallery","nav.explore":"Explore","nav.saved":"Saved","nav.about":"About","eyebrow":"A FIELD GUIDE TO SCIENTIFIC FIGURES","hero.title":"See a good figure.","hero.accent":"Find your next idea.","hero.desc":"Explore composition, color and visual storytelling in paper figures and examples from the web.","stat.figures":"figures","stat.papers":"papers","stat.types":"figure types","stat.curated":"Every figure, a reason to look closer","hero.preview":"Find inspiration in the details","search.ph":"Search figures or keywords…","random":"Surprise me","filter.domain":"Discipline","filter.kind":"Figure type","filter.tag":"Design focus","all":"All","gallery.all":"All inspiration","gallery.web":"Web flowcharts and frameworks","gallery.saved":"Saved figures","reset":"Clear filters","sort.label":"Sort","sort.curated":"Curated order","sort.document":"Document order","sort.title":"Title A–Z","loading":"Loading more…","empty.title":"No matching figures yet","empty.text":"Try fewer filters or a different keyword.","empty.reset":"Explore all figures","empty.savedTitle":"Start with one good figure","empty.savedText":"Use the bookmark button on a figure to build your own collection of references.","footer.line":"Understand the visual. Find your own approach.","footer.source":"Figures from the 图片审美积累 collection","footer.about":"Collection notes & sources","lb.original":"View original-size image","lb.reason":"Original selection note","lb.observe":"Design observation","lb.design":"Design focus","lb.source":"Source paper","lb.webSource":"Image source","lb.webCredit":"From Xiaohongshu creator {author} (ID: {id})","lb.webUnknown":"Image sourced from Xiaohongshu. Contact us for rights or removal requests.","lb.takedownContact":"Contact us (GitHub)","lb.vectorTitle":"Vector PowerPoint material","lb.vectorNumber":"File number: {code}","lb.vectorHint":"Include this file number in your email to request the vector PowerPoint material.","lb.vectorIssue":"Vector PowerPoint request: {code}","lb.takedownIssue":"Attribution or removal request: {id}","lb.vectorIssueBody":"Figure: {figure}\nFile number: {code}\n\nI would like to request this figure’s vector PowerPoint material.","lb.takedownIssueBody":"Figure: {figure}\n\nPlease describe the attribution correction or removal request:","lb.paper":"Open paper","lb.licenseLabel":"License · as recorded in the document","lb.save":"Save figure","lb.saved":"Saved","lb.share":"Copy link","download":"Download original image","saved.local":"Saved figures stay in this browser.","saved.unavailable":"This browser cannot persist saved figures. They may be lost on refresh.","about.title":"Scientific inspiration, from real figures.","about.intro":"A collection about how research figures organize information, show relationships and tell a story. Mechanisms, phylogenies, results and radial reviews can all be starting points for your next figure.","about.collectionTitle":"What is in this edition","about.collection":"Explore {figures} examples from {papers} papers and the web. Figure details show sources, verified licences, and how to request numbered vector PowerPoint materials.","about.useTitle":"How to find inspiration","about.use":"Find a context by discipline, a structure by figure type and a detail by design focus. Open a figure to see the full image and its source. Bookmark useful references. Filters and individual figures can be shared through their URLs.","about.creditTitle":"Code and image sources","about.credit":"An independent adaptation of the MIT-licensed Top-Conf Figure Gallery with new branding, interface, categories and image data. Image rights remain with the original authors or publishers. Original licence records and verified publisher information are distinguished in the details.","count":"{n} / {total} figures","end":"{n} ideas on display · Look at the details and the whole","noResults":"No figures in the current selection","saved.added":"Figure saved","saved.removed":"Figure removed","copied":"Link copied","copyFailed":"Copy did not complete. Please copy the address-bar link.","save":"Save this figure","unsave":"Unsave this figure","view":"View {title}","prev":"Previous figure","next":"Next figure","close":"Close","shareFallback":"Copy figure link","reasonLabel":"Selection note","paperCode":"Paper code","lb.licenseVerified":"Licence · publisher verified","lb.licenseSource":"Publisher rights statement","lb.licenseUrl":"Read the licence","lb.verifiedAt":"DOI, title and licence verified · {date}"}
   };
   let storageAvailable = true;
   function stored(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (_) { storageAvailable=false; return fallback; } }
@@ -39,12 +43,16 @@
 
   /* Filter/search behavior adapted from the original gallery; labels cover research disciplines. */
   function matches(f) {
+    const web=isWebFigure(f);
+    if(state.view===WEB_COLLECTION&&!web)return false;
+    if(web&&(state.domain!=="all"||state.kind!=="all"||state.tag!=="all"))return false;
     if(state.domain!=="all"&&!f.domains.includes(state.domain))return false;
     if(state.kind!=="all"&&f.kind!==state.kind)return false;
     if(state.tag!=="all"&&!f.tags.includes(state.tag))return false;
     if(state.view==="saved"&&!saved.has(f.id))return false;
     if(state.q) {
-      const hay=[f.title,f.titleEn,f.paperTitle,f.journal,f.authorCredit,f.sourcePlatform,f.sourceAuthor,f.sourceAuthorId,f.computerFileCode,f.sourceDocument,f.doi,f.paperCode,f.figureRef,f.figureRefZh,f.reason,f.reasonEn,f.observation,f.observationEn,f.note,...f.domains.flatMap(d=>DOMAINS[d]),...KINDS[f.kind],...f.tags.flatMap(k=>[...TAGS[k],TAG_ALIASES[k]])].filter(Boolean).join(" ").toLowerCase();
+      const webTerms=web?[I18N.zh["gallery.web"],I18N.en["gallery.web"],"网络图例 flowchart workflow framework templates"]:[];
+      const hay=[f.title,f.titleEn,f.paperTitle,f.journal,f.authorCredit,f.sourcePlatform,f.sourceAuthor,f.sourceAuthorId,f.computerFileCode,f.sourceDocument,f.doi,f.paperCode,f.figureRef,f.figureRefZh,f.reason,f.reasonEn,f.observation,f.observationEn,f.note,...f.domains.flatMap(d=>DOMAINS[d]),...KINDS[f.kind],...f.tags.flatMap(k=>[...TAGS[k],TAG_ALIASES[k]]),...webTerms].filter(Boolean).join(" ").toLowerCase();
       if(!state.q.toLowerCase().split(/\s+/).every(token=>hay.includes(token)))return false;
     }
     return true;
@@ -60,16 +68,20 @@
     const box=$(containerId);
     const values=["all",...Object.keys(catalog)];
     box.innerHTML=values.map(value=>{
-      const n=value==="all" ? null : figures.filter(f=>key==="kind"?f.kind===value:(key==="domain"?f.domains:f.tags).includes(value)).length;
+      const n=value==="all" ? null : academicFigures.filter(f=>key==="kind"?f.kind===value:(key==="domain"?f.domains:f.tags).includes(value)).length;
       return `<button type="button" class="chip${state[key]===value?" active":""}" data-filter="${key}" data-value="${value}" aria-pressed="${state[key]===value}">${escapeHtml(value==="all"?t("all"):label(catalog,value))}${n?`<span class="n">${n}</span>`:""}</button>`;
     }).join("");
   }
   function syncUi() {
     makeChips("#domain-chips","domain",DOMAINS);makeChips("#kind-chips","kind",KINDS);makeChips("#tag-chips","tag",TAGS);
     $("#search").value=state.q;$("#clear-search").hidden=!state.q;$("#sort").value=state.sort;
-    $("#nav-explore").classList.toggle("active",state.view!=="saved");$("#nav-explore").setAttribute("aria-pressed",String(state.view!=="saved"));
+    const web=state.view===WEB_COLLECTION;
+    $("#academic-filters").hidden=web;
+    $("#nav-web-collection").setAttribute("aria-pressed",String(web));
+    $("#web-collection-count").textContent=figures.length-academicFigures.length;
+    $("#nav-explore").classList.toggle("active",state.view==="all");$("#nav-explore").setAttribute("aria-pressed",String(state.view==="all"));
     $("#nav-saved").classList.toggle("active",state.view==="saved");$("#nav-saved").setAttribute("aria-pressed",String(state.view==="saved"));
-    $("#gallery-heading").textContent=t(state.view==="saved"?"gallery.saved":"gallery.all");
+    $("#gallery-heading").textContent=t(web?"gallery.web":state.view==="saved"?"gallery.saved":"gallery.all");
     $("#saved-count").textContent=saved.size;
     const catalogs={domain:DOMAINS,kind:KINDS,tag:TAGS};
     const active=Object.keys(catalogs).filter(k=>state[k]!=="all");
@@ -83,7 +95,8 @@
   function cardHtml(f) {
     const isSaved=saved.has(f.id);
     const summary=lang==="zh"?(f.reason||f.observation):(f.reasonEn||f.observationEn);
-    const kind=label(KINDS,f.kind), domain=f.domains.length?label(DOMAINS,f.domains[0]):"";
+    const web=isWebFigure(f);
+    const kind=web?t("gallery.web"):label(KINDS,f.kind), domain=!web&&f.domains.length?label(DOMAINS,f.domains[0]):"";
     const classLabel=[kind,domain].filter(Boolean).join(" · ");
     const classification=`<span>${escapeHtml(kind)}</span>`+(domain?`<span class="meta-dot" aria-hidden="true">·</span><span>${escapeHtml(domain)}</span>`:"");
     const paperAction=f.paper?`<a class="card-action-link" href="${escapeHtml(f.paper)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("lb.paper"))}${icon("arrow")}</a>`:"";
@@ -143,25 +156,36 @@
   function queryString() {
     const p=new URLSearchParams(location.search);["d","p","h","q","s","view"].forEach(k=>p.delete(k));
     if(state.domain!=="all")p.set("d",state.domain);if(state.kind!=="all")p.set("p",state.kind);if(state.tag!=="all")p.set("h",state.tag);
-    if(state.q)p.set("q",state.q);if(state.sort!=="curated")p.set("s",state.sort);if(state.view==="saved")p.set("view","saved");return p.toString();
+    if(state.q)p.set("q",state.q);if(state.sort!=="curated")p.set("s",state.sort);if(state.view!=="all")p.set("view",state.view);return p.toString();
   }
   function writeUrl(method,hash="") { const q=queryString();try{history[method](null,"",location.pathname+(q?"?"+q:"")+hash);}catch(_){} }
   function figureHash() { const m=/^#f=([A-Za-z0-9._-]+)$/.exec(location.hash);return m?m[1]:null; }
   function readUrlState() {
     const p=new URLSearchParams(location.search);
     state.domain=Object.hasOwn(DOMAINS,p.get("d"))?p.get("d"):"all";state.kind=Object.hasOwn(KINDS,p.get("p"))?p.get("p"):"all";state.tag=Object.hasOwn(TAGS,p.get("h"))?p.get("h"):"all";
-    state.q=(p.get("q")||"").slice(0,500);state.sort=["curated","document","title"].includes(p.get("s"))?p.get("s"):"curated";state.view=p.get("view")==="saved"?"saved":"all";
+    state.q=(p.get("q")||"").slice(0,500);state.sort=["curated","document","title"].includes(p.get("s"))?p.get("s"):"curated";
+    const view=p.get("view");
+    state.view=view===WEB_COLLECTION||p.get("h")===WEB_COLLECTION?WEB_COLLECTION:view==="saved"?"saved":"all";
+    if(state.view===WEB_COLLECTION)state.domain=state.kind=state.tag="all";
   }
   function navigationFigures() { return filtered.some(f=>f.id===currentId)?filtered:sorted(figures); }
-  function contactUrl(f, purpose) {
+  function figureLink(f) {
     const figure=new URL("./",location.href);
     figure.hash="f="+f.id;
+    return figure.href;
+  }
+  function takedownContact(f) {
     const issue=new URL("https://github.com/watermelon-2026/figure-atlas/issues/new");
-    const key=purpose==="vector"?"lb.vectorIssue":"lb.takedownIssue";
-    const vars={id:f.id,code:f.computerFileCode,figure:figure.href};
-    issue.searchParams.set("title",t(key,vars));
-    issue.searchParams.set("body",t(key+"Body",vars));
+    const vars={id:f.id,figure:figureLink(f)};
+    issue.searchParams.set("title",t("lb.takedownIssue",vars));
+    issue.searchParams.set("body",t("lb.takedownIssueBody",vars));
     return issue.href;
+  }
+  function vectorContact(f) {
+    const vars={code:f.computerFileCode,figure:figureLink(f)};
+    const subject=encodeURIComponent(t("lb.vectorIssue",vars));
+    const body=encodeURIComponent(t("lb.vectorIssueBody",vars).replace(/\n/g,"\r\n"));
+    return `mailto:${VECTOR_EMAIL}?subject=${subject}&body=${body}`;
   }
   function detailLink(selector, href) {
     const a=$(selector);
@@ -173,15 +197,19 @@
     currentId=f.id;$("#lb-img").src=f.image;$("#lb-img").alt=title(f);$("#lb-title").textContent=title(f);
     $("#lb-selection").hidden=!f.reason;
     $("#lb-reason").textContent=lang==="en"?(f.reasonEn||f.reason||""):(f.reason||"");$("#lb-observation").textContent=lang==="zh"?f.observation:f.observationEn;
-    $("#lb-badges").innerHTML=`<span class="badge kind-${f.kind}">${escapeHtml(label(KINDS,f.kind))}</span>`+f.domains.map(d=>`<span class="badge">${escapeHtml(label(DOMAINS,d))}</span>`).join("");
+    const inWebCollection=isWebFigure(f);
+    $("#lb-badges").innerHTML=inWebCollection?`<span class="badge">${escapeHtml(t("gallery.web"))}</span>`:
+      `<span class="badge kind-${f.kind}">${escapeHtml(label(KINDS,f.kind))}</span>`+f.domains.map(d=>`<span class="badge">${escapeHtml(label(DOMAINS,d))}</span>`).join("");
+    $("#lb-design").hidden=inWebCollection||!f.tags.length;
     $("#lb-tags").innerHTML=f.tags.map(k=>`<span>${escapeHtml(label(TAGS,k))}</span>`).join("");
     const web=f.sourceType==="web", code=f.computerFileCode;
     $("#lb-web-source").hidden=!web;$("#lb-paper-source").hidden=web;
     $("#lb-web-credit").textContent=web?(f.sourceAuthor?t("lb.webCredit",{author:f.sourceAuthor,id:f.sourceAuthorId}):t("lb.webUnknown")):"";
-    detailLink("#lb-takedown-contact",web&&!f.sourceAuthor?contactUrl(f,"takedown"):null);
+    detailLink("#lb-takedown-contact",web&&!f.sourceAuthor?takedownContact(f):null);
     $("#lb-vector").hidden=!code;
     $("#lb-vector-number").textContent=code?t("lb.vectorNumber",{code}):"";
-    detailLink("#lb-vector-contact",code?contactUrl(f,"vector"):null);
+    $("#lb-vector-email").textContent=code?VECTOR_EMAIL:"";
+    detailLink("#lb-vector-contact",code?vectorContact(f):null);
     $("#lb-paper-title").textContent=f.paperTitle||"";const figureRef=lang==="zh"?(f.figureRefZh||f.figureRef):f.figureRef;
     $("#lb-identifier").textContent=[figureRef,f.doi?"DOI: "+f.doi:(f.paperCode?t("paperCode")+": "+f.paperCode:"")].filter(Boolean).join(" · ");
     $("#lb-license").textContent=lang==="en"?(f.licenseNoteEn||f.licenseNote||""):(f.licenseNote||"");
@@ -255,11 +283,12 @@
   $("#sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
   $("#reset-filters").addEventListener("click",resetFilters);$("#reset-all").addEventListener("click",()=>{state.view="all";resetFilters();});
   $("#nav-explore").addEventListener("click",()=>setView("all"));$("#nav-saved").addEventListener("click",()=>setView("saved"));
+  $("#nav-web-collection").addEventListener("click",()=>setView(state.view===WEB_COLLECTION?"all":WEB_COLLECTION));
   $("#random-figure").addEventListener("click",()=>{if(!filtered.length){toast(t("noResults"));return;}const candidates=filtered.length>1?filtered.filter(f=>f.id!==currentId):filtered;openFigure(candidates[Math.floor(Math.random()*candidates.length)].id);});
   $("#about-open").addEventListener("click",openAbout);$("#about-footer").addEventListener("click",openAbout);$("#about-close").addEventListener("click",closeAbout);
   $("#lb-close").addEventListener("click",()=>closeFigure());$("#lb-prev").addEventListener("click",()=>navigateFigure(-1));$("#lb-next").addEventListener("click",()=>navigateFigure(1));
   $("#lb-save").addEventListener("click",()=>toggleSaved(currentId));
-  $("#lb-share").addEventListener("click",async()=>{if(!currentId)return;const url=new URL(location.href);url.hash="f="+currentId;url.searchParams.delete("view");toast(t(await copyText(url.href)?"copied":"copyFailed"));});
+  $("#lb-share").addEventListener("click",async()=>{if(!currentId)return;const url=new URL(location.href);url.hash="f="+currentId;if(url.searchParams.get("view")==="saved")url.searchParams.delete("view");toast(t(await copyText(url.href)?"copied":"copyFailed"));});
   $("#lang-toggle").addEventListener("click",()=>{lang=lang==="zh"?"en":"zh";persist("figure-atlas-language",lang);localize();});
   document.addEventListener("keydown",e=>{
     const dialog=!about.hidden?about:!lb.hidden?lb:null;
@@ -277,6 +306,6 @@
   });
   window.addEventListener("popstate",route);window.addEventListener("hashchange",route);
   window.addEventListener("storage",e=>{if(e.key!=="figure-atlas-saved")return;try{const raw=JSON.parse(e.newValue||"[]");saved=new Set(Array.isArray(raw)?raw.filter(id=>figures.some(f=>f.id===id)):[]);render(false);if(currentId)setFigureContent(figures.find(f=>f.id===currentId));}catch(_){} });
-  $("#stat-figures").textContent=figures.length;$("#stat-papers").textContent=collectionStats.papers;$("#stat-types").textContent=new Set(figures.map(f=>f.kind)).size;
+  $("#stat-figures").textContent=figures.length;$("#stat-papers").textContent=collectionStats.papers;$("#stat-types").textContent=new Set(academicFigures.map(f=>f.kind)).size;
   readUrlState();localize();const initial=figureHash();if(initial)openFigure(initial,false);
 })();

@@ -64,9 +64,15 @@ h1 { font-size:clamp(25px,2.5vw,36px); font-weight:650; letter-spacing:-1px; lin
 .chip .n { margin-left:5px; opacity:1; font-size:9px; color:var(--ink-muted); }
 .chip:hover { background:var(--control-hover); border-color:transparent; }
 .chip.active { background:var(--accent-soft); border-color:transparent; color:var(--accent); font-weight:600; }
+.web-collection-entry { margin:0 0 16px; padding:0 0 14px; border-bottom:1px solid var(--line); }
+.web-collection-button { width:100%; display:flex; align-items:center; gap:8px; min-height:40px; padding:8px 11px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--ink); font:inherit; font-size:14px; font-weight:550; text-align:left; line-height:1.45; }
+.web-collection-button .icon { flex:0 0 15px; height:15px; }
+.web-collection-button:hover { border-color:var(--line-strong); background:var(--control-hover); }
+.web-collection-button[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent); border-color:var(--accent-line); }
+.web-collection-count { margin-left:auto; font-size:12px; font-weight:500; color:var(--ink-muted); }
 .container { max-width:1496px; padding:25px 40px 48px; }
 .gallery-toolbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:19px; }
-.gallery-heading { display:flex; gap:13px; align-items:baseline; }
+.gallery-heading { display:flex; flex-wrap:wrap; gap:5px 13px; align-items:baseline; }
 .gallery-heading h2 { margin:0; font-size:16px; font-weight:650; letter-spacing:-.2px; }
 .result-count { font-size:11px; color:var(--ink-muted); }
 .result-count b { color:var(--ink-soft); font-size:12px; font-weight:500; }
@@ -155,6 +161,8 @@ h1 { font-size:clamp(25px,2.5vw,36px); font-weight:650; letter-spacing:-1px; lin
 .meta-section .source-id { font-size:14px; color:var(--ink-soft); margin-top:7px; overflow-wrap:anywhere; }
 .paper-link { display:inline-flex; align-items:center; gap:5px; color:var(--accent); margin-top:10px; font-size:16px; }
 .paper-link .icon { width:13px; height:13px; }
+#lb-vector-contact { max-width:100%; overflow-wrap:anywhere; }
+#lb-vector-contact .icon { flex-shrink:0; }
 .meta-section .license-caption { font-size:14px; margin-top:16px; color:var(--ink-muted); }
 .meta-section .license-text { font-size:14px; color:var(--ink-soft); margin-top:3px; }
 .meta-section .source-credit { font-size:14px; color:var(--ink-muted); margin-top:6px; }
