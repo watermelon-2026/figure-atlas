@@ -12,6 +12,7 @@ button:focus-visible,a:focus-visible,select:focus-visible { outline:3px solid va
 .site-header { background:rgba(255,255,255,.74); border-bottom:1px solid var(--line); }
 .header-inner { max-width:1496px; margin:auto; padding:17px 40px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
 .wordmark { display:flex; gap:11px; align-items:center; color:var(--ink); text-decoration:none; }
+.wordmark img { flex-shrink:0; object-fit:contain; }
 .wordmark:hover { text-decoration:none; }
 .wordmark>span { font-size:20px; font-weight:700; letter-spacing:-.5px; line-height:1.2; }
 .wordmark small { display:block; font-size:10px; color:var(--ink-soft); font-weight:400; letter-spacing:1.4px; margin-top:4px; }
