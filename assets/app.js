@@ -36,7 +36,7 @@
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const state = {domain:"all",kind:"all",tag:"all",q:"",sort:"curated",view:"all"};
   const curated = [
-    "fig-39","fig-12","fig-15","fig-18","fig-19","fig-25",
+    "fig-39","fig-12","fig-18","fig-19","fig-25",
     "fig-45","fig-46","fig-47","fig-48","fig-49","fig-50","fig-51","fig-52","fig-53","fig-54","fig-55","fig-56",
     "fig-57","fig-58","fig-59","fig-60","fig-61","fig-62","fig-63","fig-64","fig-65","fig-66","fig-67","fig-68",
     "fig-69","fig-70","fig-71","fig-72","fig-73","fig-74","fig-75","fig-76","fig-77","fig-78","fig-79","fig-80",
@@ -44,10 +44,12 @@
     "fig-34","fig-35","fig-36","fig-37","fig-38","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03",
     "fig-11","fig-05","fig-08","fig-09","fig-02","fig-01"
   ];
+  const curatedLast = "fig-15";
   let filtered=[], shown=0, currentId=null, opener=null, aboutOpener=null, lazyIO=null;
   const PAGE=24, gallery=$("#gallery"), lb=$("#lightbox"), about=$("#about-modal");
-  const webToggle=$("#nav-web-collection"), webGallery=$("#web-gallery");
-  const groupWebLast=()=>state.view==="all"&&state.sort==="curated";
+  const webToggle=$("#nav-web-collection"), webGallery=$("#web-gallery"), tailGallery=$("#curated-tail");
+  const groupCuratedBrowse=()=>state.view==="all"&&state.sort==="curated";
+  const curatedGroup=(f, groupWeb)=>f.id===curatedLast?2:groupWeb&&isWebFigure(f)?1:0;
   const desktopMedia=typeof window.matchMedia==="function"?window.matchMedia("(min-width:981px)"):null;
   const scrollRoot=()=>desktopMedia?.matches?$("#main"):null;
   let pageIO=null;
@@ -74,8 +76,8 @@
     else if(state.sort==="document")l.sort((a,b)=>a.order-b.order);
     else {
       const rank=f=>{const i=curated.indexOf(f.id);return i<0?curated.length+f.order:i;};
-      const webLast=groupWebLast();
-      l.sort((a,b)=>(webLast?Number(isWebFigure(a))-Number(isWebFigure(b)):0)||rank(a)-rank(b));
+      const groupWeb=groupCuratedBrowse();
+      l.sort((a,b)=>curatedGroup(a,groupWeb)-curatedGroup(b,groupWeb)||rank(a)-rank(b));
     }
     return l;
   }
@@ -138,12 +140,13 @@
   }
   function appendChunk() {
     const slice=filtered.slice(shown,shown+PAGE);
-    const group=groupWebLast();
-    const web=group?slice.filter(isWebFigure):[];
-    const main=group?slice.filter(f=>!isWebFigure(f)):slice;
-    if(main.length)appendCards(gallery,main);
-    // A separate grid keeps web cards below every paper card on wide screens.
-    if(web.length){webGallery.hidden=false;appendCards(webGallery,web);}
+    if(groupCuratedBrowse()) {
+      // Separate grids keep the groups in order when the masonry has several columns.
+      [gallery,webGallery,tailGallery].forEach((container,group)=>{
+        const cards=slice.filter(f=>curatedGroup(f,true)===group);
+        if(cards.length){container.hidden=false;appendCards(container,cards);}
+      });
+    } else if(slice.length) appendCards(gallery,slice);
     shown+=slice.length;
     const atEnd=shown>=filtered.length;
     $("#sentinel").hidden=atEnd;
@@ -154,7 +157,9 @@
     if(lazyIO){lazyIO.disconnect();lazyIO=null;}
     const catalog=state.view===WEB_COLLECTION?webFigures:figures;
     filtered=sorted(catalog.filter(matches));
-    gallery.replaceChildren();webGallery.replaceChildren();webGallery.hidden=true;shown=0;
+    gallery.replaceChildren();
+    for(const extra of [webGallery,tailGallery]){extra.replaceChildren();extra.hidden=true;}
+    shown=0;
     $("#empty").hidden=filtered.length>0;$("#result-count").textContent=t("count",{n:filtered.length,total:catalog.length});
     syncUi();appendChunk();if(updateUrl){if(scrollRoot())$("#main").scrollTop=0;writeUrl("replaceState",location.hash);}
   }
