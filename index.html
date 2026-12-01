@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="面向科研人员的绘图灵感图库。从真实论文图例中寻找布局、配色、渐变、机制表达和视觉叙事的灵感。">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="科研绘图灵感库 · Figure Atlas">
+  <meta property="og:description" content="看一张好图，找到下一张科研图的灵感。按学科、图形类型与设计亮点探索。">
+  <title>科研绘图灵感库 · Figure Atlas</title>
+  <link rel="canonical" href="https://watermelon-2026.github.io/figure-atlas/">
+  <meta property="og:url" content="https://watermelon-2026.github.io/figure-atlas/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/layout.css">
+</head>
+<body>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#gallery-heading" data-i18n="skip">跳到图库</a>
+<div id="page-shell">
+<div class="exploration-shell">
+<aside class="exploration-sidebar" aria-label="图库介绍与筛选" tabindex="0">
+<header class="site-header">
+  <div class="header-inner">
+    <a href="./" class="wordmark" aria-label="Figure Atlas 首页"><img src="assets/mark.svg" width="34" height="34" alt=""><span>Figure Atlas</span></a>
+    <nav class="header-nav" aria-label="主导航">
+      <button class="nav-button active" id="nav-explore" type="button" data-i18n="nav.explore" aria-pressed="true">浏览灵感</button>
+      <button class="nav-button" id="nav-saved" type="button" aria-pressed="false"><svg class="icon"><use href="#i-bookmark"/></svg><span data-i18n="nav.saved">我的收藏</span><span id="saved-count" class="nav-count">0</span></button>
+      <button class="nav-button" id="about-open" type="button" data-i18n="nav.about">关于图库</button>
+    </nav>
+    <button id="lang-toggle" class="language-button" type="button" aria-label="Switch to English">EN <span aria-hidden="true">↗</span></button>
+  </div>
+</header>
+<section class="intro-section">
+  <div class="intro-copy">
+    <h1><span data-i18n="hero.title">看一张好图，</span><br class="mobile-break"><span class="title-accent" data-i18n="hero.accent">找到下一张的灵感。</span></h1>
+    <p class="hero-description" data-i18n="hero.desc">从真实论文图例出发，探索布局、配色与视觉叙事，让复杂的研究表达得更清楚。</p>
+    <div class="collection-stats"><span><b id="stat-figures">28</b><span data-i18n="stat.figures">张图例</span></span><i></i><span><b id="stat-papers">17</b><span data-i18n="stat.papers">篇论文</span></span><i></i><span><b id="stat-types">12</b><span data-i18n="stat.types">类图形</span></span><span class="curated-label" data-i18n="stat.curated">带着理由，看懂好图</span></div>
+  </div>
+  <div class="hero-curation" aria-label="图例精选">
+    <button class="hero-preview hp-one" type="button" data-open="fig-07" aria-label="查看六面板系统发育比较"><img src="images/thumb-07.webp" alt="六面板系统发育比较" width="230" height="232"></button>
+    <button class="hero-preview hp-two" type="button" data-open="fig-12" aria-label="查看八向环形综述"><img src="images/thumb-12.webp" alt="八向环形综述" width="230" height="229"></button>
+    <span class="curation-caption"><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="hero.preview">从细节中发现灵感</span></span>
+  </div>
+</section>
+<section class="stickbar" aria-label="搜索与筛选">
+  <div class="controls-inner">
+    <div class="search-row">
+      <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" aria-label="搜索图例" data-i18n-ph="search.ph" placeholder="搜索图例或关键词…"><button id="clear-search" class="clear-btn" type="button" aria-label="清空搜索" hidden>×</button><kbd aria-hidden="true">/</kbd></div>
+      <button class="random-button" id="random-figure" type="button"><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="random">随机发现</span></button>
+    </div>
+    <div class="filter-row"><span class="filter-name" data-i18n="filter.domain">学科领域</span><div class="chips" id="domain-chips" role="group" aria-label="学科领域筛选"></div></div>
+    <div class="filter-row"><span class="filter-name" data-i18n="filter.kind">图形类型</span><div class="chips" id="kind-chips" role="group" aria-label="图形类型筛选"></div></div>
+    <div class="filter-row"><span class="filter-name" data-i18n="filter.tag">设计亮点</span><div class="chips" id="tag-chips" role="group" aria-label="设计亮点筛选"></div></div>
+  </div>
+</section>
+</aside>
+<main class="container" id="main" aria-label="科研图例图库" tabindex="0">
+  <div class="gallery-toolbar">
+    <div class="gallery-heading"><h2 id="gallery-heading" data-i18n="gallery.all">全部灵感</h2><span id="result-count" class="result-count" role="status"></span></div>
+    <div class="toolbar-actions"><button id="reset-filters" class="text-button" type="button" hidden data-i18n="reset">清除筛选</button><label class="sort-wrap" for="sort"><span data-i18n="sort.label">排序</span><select id="sort"><option value="curated" data-i18n="sort.curated">精选顺序</option><option value="document" data-i18n="sort.document">文档顺序</option><option value="title" data-i18n="sort.title">标题 A–Z</option></select></label><span class="gallery-view" aria-hidden="true"><svg class="icon"><use href="#i-grid"/></svg></span></div>
+  </div>
+  <div id="active-filters" class="active-filters" hidden></div>
+  <div id="gallery" class="masonry"></div>
+  <div id="sentinel" class="sentinel" hidden><span class="spinner"></span><span data-i18n="loading">加载更多…</span></div>
+  <div id="empty" class="empty-state" hidden><svg class="empty-icon icon"><use href="#i-search"/></svg><h3 id="empty-title" data-i18n="empty.title">还没有找到匹配的图例</h3><p id="empty-text" data-i18n="empty.text">试试减少筛选条件，或换一个关键词。</p><button id="reset-all" class="primary-btn" type="button" data-i18n="empty.reset">查看全部灵感</button></div>
+  <p id="end-hint" class="end-hint"></p>
+  <noscript><p>请启用 JavaScript 以浏览、搜索和筛选图库。</p></noscript>
+<footer class="site-footer"><div class="footer-simple"><div><strong>Figure Atlas</strong><p data-i18n="footer.line">看懂图的表达，找到自己的画法。</p></div><div class="footer-note"><span data-i18n="footer.source">图例来自《图片审美积累》系列文档</span><br><button id="about-footer" class="text-button" type="button" data-i18n="footer.about">收录说明与来源</button><span class="footer-dot">·</span><a href="https://github.com/qwdwqfwq/topconf-paper-figure-gallery" target="_blank" rel="noopener noreferrer">Based on Top-Conf Figure Gallery ↗</a></div></div></footer>
+</main>
+</div>
+</div>
+<div id="lightbox" class="lightbox" hidden>
+  <div class="lightbox-backdrop" data-close="figure"></div>
+  <section class="figure-dialog" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="dialog-topbar"><span class="dialog-brand">FIGURE ATLAS <span id="lb-position"></span></span><div class="dialog-controls"><button id="lb-prev" class="icon-button" type="button" aria-label="上一张"><svg class="icon"><use href="#i-prev"/></svg></button><button id="lb-next" class="icon-button" type="button" aria-label="下一张"><svg class="icon"><use href="#i-next"/></svg></button><span class="control-divider"></span><button id="lb-close" class="icon-button" type="button" aria-label="关闭详情"><svg class="icon"><use href="#i-close"/></svg></button></div></div>
+    <div class="figure-content"><div class="figure-stage"><img id="lb-img" alt=""><a id="lb-original" class="original-link" target="_blank" rel="noopener noreferrer"><span data-i18n="lb.original">查看原尺寸图片</span><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <aside class="figure-meta"><div id="lb-badges" class="card-badges"></div><h2 id="lb-title"></h2><div class="selection-note"><span class="meta-eyebrow"><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="lb.reason">为什么收藏这张图</span></span><p id="lb-reason"></p></div><section class="meta-section"><h3 data-i18n="lb.observe">绘图观察</h3><p id="lb-observation"></p></section><section class="meta-section"><h3 data-i18n="lb.design">设计亮点</h3><div id="lb-tags" class="detail-tags"></div></section><section class="meta-section source-section"><h3 data-i18n="lb.source">来源论文</h3><p id="lb-paper-title" class="paper-title"></p><p id="lb-credit" class="source-credit" hidden></p><p id="lb-identifier" class="source-id"></p><p id="lb-document-note" class="small-note" hidden></p><a id="lb-paper" class="paper-link" target="_blank" rel="noopener noreferrer"><span data-i18n="lb.paper">查看论文</span><svg class="icon"><use href="#i-arrow"/></svg></a><p id="lb-license-label" class="license-caption" data-i18n="lb.licenseLabel">许可信息 · 文档记录</p><p id="lb-license" class="license-text"></p><div id="lb-license-links" class="license-links" hidden><a id="lb-license-source" target="_blank" rel="noopener noreferrer" data-i18n="lb.licenseSource">出版社许可声明</a><a id="lb-license-url" target="_blank" rel="noopener noreferrer" data-i18n="lb.licenseUrl">许可原文</a></div><p id="lb-verification" class="verification-note" hidden></p></section><div class="detail-actions"><button id="lb-save" class="primary-btn" type="button" aria-pressed="false"><svg class="icon"><use href="#i-bookmark"/></svg><span>收藏灵感</span></button><a id="lb-download" class="ghost-btn detail-download" download aria-label="下载原图" title="下载原图"><svg class="icon"><use href="#i-download"/></svg></a><button id="lb-share" class="ghost-btn" type="button"><svg class="icon"><use href="#i-copy"/></svg><span data-i18n="lb.share">复制链接</span></button></div><p class="small-note saved-note" data-i18n="saved.local">收藏保存在当前浏览器中。</p></aside>
+    </div>
+  </section>
+</div>
+<div id="about-modal" class="about-modal" hidden><div class="lightbox-backdrop" data-close="about"></div><section class="about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title"><button id="about-close" class="icon-button about-close" type="button" aria-label="关闭说明"><svg class="icon"><use href="#i-close"/></svg></button><p class="eyebrow">ABOUT THE COLLECTION</p><h2 id="about-title" data-i18n="about.title">科研绘图灵感，来自真实图例。</h2><p data-i18n="about.intro">这里关注科研图如何组织信息、呈现关系与讲述研究。概念示意、机制图、系统发育树、多面板结果和环形综述，都可以成为下一张图的起点。</p><div class="about-block"><h3 data-i18n="about.collectionTitle">这一版收录了什么</h3><p data-i18n="about.collection">28 张图例来自《图片审美积累》系列文档，对应 17 篇论文。保留原图与入选理由；已核对的 DOI、题目与许可在详情中标注来源。学科、图形类型和绘图观察为本图库整理。</p></div><div class="about-block"><h3 data-i18n="about.useTitle">怎么找到灵感</h3><p data-i18n="about.use">按学科找到相近语境，按图形类型找到表达结构，按设计亮点观察细节。点击图片查看完整图例与来源；用收藏积累自己的参考。筛选状态与单张图例都可通过链接分享。</p></div><div class="about-block"><h3 data-i18n="about.creditTitle">代码与图片来源</h3><p data-i18n="about.credit">本站基于 Top-Conf Figure Gallery 的 MIT 开源代码独立改编，调整了品牌、界面、分类和图片数据。图片的权利归原作者或出版方；许可的原始记录与已核对结果在详情中区分标注。</p><div class="about-links"><a href="https://github.com/qwdwqfwq/topconf-paper-figure-gallery" target="_blank" rel="noopener noreferrer">Top-Conf Figure Gallery ↗</a><a href="LICENSE" target="_blank" rel="noopener">MIT License ↗</a><a href="NOTICE.md" target="_blank" rel="noopener">Original notice ↗</a></div></div><p class="small-note" data-i18n="saved.local">收藏保存在当前浏览器中。</p></section></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="assets/figures.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

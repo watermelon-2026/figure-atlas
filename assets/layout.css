@@ -1,0 +1,168 @@
+/* Exploratory left navigation / right gallery layout.
+ * Desktop space is approximately 20% introduction & filters, 80% figures.
+ */
+.exploration-shell .masonry { column-count:3; }
+.exploration-shell .img-slot { max-height:none; }
+
+@media (min-width:981px) {
+  html { height:100%; overflow:hidden; scrollbar-gutter:auto; }
+  body { height:100dvh; overflow:hidden; }
+  #page-shell { height:100dvh; overflow:hidden; }
+  .exploration-shell {
+    max-width:1880px;
+    height:100%;
+    margin:0 auto;
+    padding:24px 40px;
+    display:grid;
+    grid-template-columns:minmax(300px,1fr) minmax(0,4fr);
+    grid-template-rows:minmax(0,1fr);
+    column-gap:36px;
+    align-items:stretch;
+    overflow:hidden;
+  }
+  .exploration-sidebar {
+    position:relative;
+    top:auto;
+    height:100%;
+    min-height:0;
+    max-height:none;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    scrollbar-color:var(--line-strong) transparent;
+    scrollbar-gutter:stable;
+    padding:0 20px 4px 0;
+    border-right:1px solid var(--line);
+  }
+  .exploration-sidebar .site-header { background:none; border:0; }
+  .exploration-sidebar .header-inner { position:relative; display:flex; flex-direction:column; align-items:stretch; padding:0 0 14px; gap:21px; border-bottom:1px solid var(--line); }
+  .exploration-sidebar .wordmark { padding-right:44px; }
+  .exploration-sidebar .wordmark>span { font-size:24px; min-width:0; }
+  .exploration-sidebar .wordmark small { font-size:12px; letter-spacing:.4px; line-height:1.5; }
+  .exploration-sidebar .header-nav { margin:0; gap:18px; flex-wrap:wrap; }
+  .exploration-sidebar .nav-button { font-size:14px; padding:4px 0 8px; }
+  .exploration-sidebar .nav-count { font-size:12px; }
+  .exploration-sidebar .nav-button .icon { width:14px; height:14px; }
+  .exploration-sidebar .nav-button.active:after { bottom:1px; left:0; width:19px; }
+  .exploration-sidebar .language-button { position:absolute; right:0; top:3px; padding:5px 7px; margin:0; font-size:12px; }
+  .exploration-sidebar .intro-section { display:block; padding:24px 0 23px; margin:0; }
+  .exploration-sidebar .eyebrow { font-size:10px; letter-spacing:1px; margin-bottom:12px; line-height:1.8; }
+  .exploration-sidebar h1 { font-size:clamp(25px,1.6vw,29px); line-height:1.55; letter-spacing:-.6px; }
+  .exploration-sidebar .mobile-break { display:block; }
+  .exploration-sidebar .hero-description { font-size:15px; line-height:1.85; margin:10px 0 16px; max-width:none; }
+  .exploration-sidebar .hero-curation { display:none; }
+  .exploration-sidebar .collection-stats { gap:12px; font-size:12px; flex-wrap:wrap; }
+  .exploration-sidebar .collection-stats>span { gap:5px; }
+  .exploration-sidebar .collection-stats b { font-size:18px; }
+  .exploration-sidebar .collection-stats .curated-label { display:none; }
+  .exploration-sidebar .stickbar { position:static; background:none; border-top:1px solid var(--line); border-bottom:0; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .exploration-sidebar .controls-inner { padding:20px 0 0; }
+  .exploration-sidebar .search-row { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-bottom:24px; }
+  .exploration-sidebar .search-box { width:100%; height:46px; flex:auto; padding:0 10px; gap:7px; }
+  .exploration-sidebar .search-box input { font-size:14px; }
+  .exploration-sidebar .search-box .icon { width:16px; height:16px; }
+  .exploration-sidebar .random-button { justify-content:center; padding:9px 10px; font-size:14px; background:var(--control-bg); border-color:var(--line); }
+  .exploration-sidebar .random-button .icon { width:15px; height:15px; }
+  .exploration-sidebar .filter-row { display:block; margin:0 0 22px; }
+  .exploration-sidebar .filter-name { display:block; width:auto; margin:0 0 9px; padding:0; font-size:14px; font-weight:500; color:var(--ink-muted); }
+  .exploration-sidebar .chips { gap:6px; }
+  .exploration-sidebar .chip { padding:6px 9px; font-size:14px; border:1px solid var(--line); background:var(--surface); }
+  .exploration-sidebar .chip:hover { border-color:var(--line-strong); background:var(--control-hover); }
+  .exploration-sidebar .chip.active { background:var(--accent-soft); color:var(--accent); border-color:var(--accent-line); }
+  .exploration-sidebar .chip .n { font-size:11px; margin-left:5px; }
+  .exploration-shell>.container { max-width:none; width:100%; height:100%; min-height:0; margin:0; padding:0 16px 0 0; min-width:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent; scrollbar-gutter:stable; }
+  .exploration-sidebar:focus-visible,.exploration-shell>.container:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  .exploration-shell .gallery-toolbar { position:sticky; top:0; z-index:5; background:var(--bg); min-height:48px; padding:7px 0; margin-bottom:18px; gap:18px; flex-wrap:wrap; }
+  .exploration-shell .gallery-heading { gap:13px; }
+  .exploration-shell .gallery-heading h2 { font-size:24px; }
+  .exploration-shell .result-count { font-size:14px; }
+  .exploration-shell .sort-wrap { font-size:14px; }
+  .exploration-shell .sort-wrap select { font-size:14px; }
+  .exploration-shell .text-button { font-size:14px; }
+  .exploration-shell .filter-removal { font-size:13px; }
+  .exploration-shell .masonry { column-gap:22px; }
+  .exploration-shell .card { margin-bottom:22px; }
+  .exploration-shell .card-body { padding:5px 18px 16px; }
+  .exploration-shell .card-title { font-size:17px; line-height:1.7; }
+  .exploration-shell .card-reason { font-size:14px; line-height:1.8; }
+  .exploration-shell .badge { font-size:12px; padding:3px 7px; }
+  .exploration-shell .card-tags { font-size:12px; }
+  .exploration-shell .end-hint { font-size:12px; }
+  .exploration-shell .card-palette span { width:10px; height:10px; }
+  .exploration-shell .card-img { padding:12px; }
+  .exploration-shell .footer-simple { max-width:none; padding:24px 0; flex-wrap:wrap; }
+  .exploration-shell .footer-simple strong { font-size:16px; }
+  .exploration-shell .footer-simple p,.exploration-shell .footer-note,.exploration-shell .footer-note a,.exploration-shell .footer-note button { font-size:12px; }
+}
+@media (min-width:981px) and (max-width:1399px) {
+  .exploration-shell { padding:24px 28px; column-gap:26px; }
+  .exploration-sidebar { padding-right:17px; }
+  .exploration-shell .masonry { column-count:2; column-gap:20px; }
+}
+@media (max-width:980px) {
+  .exploration-shell .masonry { column-count:2; }
+  .exploration-sidebar .hero-curation { display:none; }
+  .exploration-sidebar .intro-section { padding-top:25px; padding-bottom:23px; }
+  .exploration-sidebar .stickbar { position:relative; }
+  .exploration-sidebar .nav-button,.exploration-sidebar .search-box input,.exploration-sidebar .random-button { font-size:14px; }
+  .exploration-sidebar .hero-description { font-size:14px; }
+  .exploration-sidebar .filter-name { font-size:13px; width:58px; }
+  .exploration-sidebar .chip { font-size:13px; }
+  .exploration-sidebar .chip .n { font-size:11px; }
+  .exploration-shell .card-title { font-size:17px; }
+  .exploration-shell .card-reason { font-size:14px; }
+  .exploration-shell .badge,.exploration-shell .card-tags { font-size:12px; }
+}
+@media (max-width:620px) {
+  .exploration-shell .masonry { column-count:1; }
+  .exploration-shell .card-img { padding:12px; }
+  .exploration-shell .card-body { padding:5px 16px 15px; }
+  .exploration-shell .card-title { font-size:17px; }
+  .exploration-shell .card-reason { font-size:14px; margin:8px 0 12px; }
+  .exploration-shell .badge { font-size:12px; padding:3px 6px; }
+  .exploration-shell .card-badges .domain-badge { display:inline-block; }
+  .exploration-shell .card-tags { font-size:12px; }
+  .exploration-shell .card-palette span { width:8px; height:8px; }
+  .exploration-shell .bookmark-button { width:30px; height:30px; right:11px; top:11px; }
+}
+
+/* Borderless gallery: images and text define the columns; every item keeps its natural height. */
+.exploration-shell #main { background:var(--surface); }
+.exploration-shell .gallery-toolbar { background:var(--surface); }
+.exploration-shell .masonry { column-gap:24px; }
+.exploration-shell .card,
+.exploration-shell .card:hover { border:0; border-radius:0; background:transparent; box-shadow:none; transform:none; overflow:visible; }
+.exploration-shell .card { margin-bottom:24px; }
+/* A quiet divider follows each figure's own content height. */
+.exploration-shell .card::after { content:""; display:block; height:1px; margin-top:18px; background:var(--line); }
+.exploration-shell .image-open { background:transparent; border-radius:9px; overflow:hidden; }
+.exploration-shell .img-slot { background:transparent; border:0; }
+.exploration-shell .card-img { padding:0; }
+.exploration-shell .card-image-number { display:none; }
+.exploration-shell .card-body { display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:start; column-gap:12px; padding:11px 0 0; }
+.exploration-shell .card-words { min-width:0; }
+.exploration-shell .card-title { margin:0; font-size:17px; line-height:1.45; font-weight:600; }
+.exploration-shell .card-reason { margin:5px 0 6px; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+.exploration-shell .card-classification { min-width:0; margin:0; font-size:13px; color:var(--ink-muted); line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.exploration-shell .card-actions { display:flex; flex-direction:column; align-items:flex-end; gap:7px; padding-top:2px; }
+.exploration-shell .card-action-link { display:inline-flex; align-items:center; gap:4px; font-size:13px; line-height:1.4; color:var(--ink-soft); white-space:nowrap; text-decoration:none; }
+.exploration-shell .card-action-link:hover { color:var(--accent-hover); text-decoration:underline; text-underline-offset:3px; }
+.exploration-shell .card-action-link .icon { width:13px; height:13px; }
+.exploration-shell .meta-dot { margin:0 7px; color:var(--line-strong); }
+.exploration-shell .bookmark-button,
+.exploration-shell .bookmark-button:hover,
+.exploration-shell .bookmark-button.is-saved { position:static; top:auto; right:auto; width:34px; height:34px; flex-shrink:0; border:0; background:transparent; box-shadow:none; border-radius:5px; }
+.exploration-shell .bookmark-button .icon { width:20px; height:20px; }
+.exploration-shell .bookmark-button:hover { color:var(--ink); }
+.exploration-shell .bookmark-button.is-saved { color:var(--accent); }
+@media (max-width:620px) {
+  .exploration-shell .masonry { column-gap:16px; }
+  .exploration-shell .card { margin-bottom:26px; }
+}
+
+/* Direct original-image downloads beside the save control. */
+.exploration-shell .card-icon-actions { display:flex; align-items:center; gap:4px; }
+.exploration-shell .download-button { display:grid; place-items:center; width:34px; height:34px; border:0; border-radius:5px; color:var(--ink-muted); background:transparent; text-decoration:none; }
+.exploration-shell .download-button:hover { color:var(--ink); text-decoration:none; }
+.exploration-shell .download-button .icon { width:20px; height:20px; }
