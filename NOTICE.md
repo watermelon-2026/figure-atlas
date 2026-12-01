@@ -25,5 +25,5 @@ The attribution requests above do not replace the terms of the MIT License or th
 
 ## Takedown and corrections
 
-For a suspected rights issue or an attribution error, open an issue with the relevant file, paper title, source URL, and a description of the problem, or contact the address listed in [`IMAGES_POLICY.md`](IMAGES_POLICY.md).
+For a rights, attribution, or removal request, use the [repository's contact form](https://github.com/watermelon-2026/figure-atlas/issues/new). Include the relevant figure link and a description of the request.
 
