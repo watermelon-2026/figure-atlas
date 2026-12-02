@@ -54,7 +54,7 @@
     "fig-36","fig-37","fig-38","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03","fig-11","fig-05",
     "fig-08","fig-09","fig-02","fig-01"
   ];
-  const curatedAuthor = ["fig-102","fig-88","fig-108","fig-107","fig-90","fig-86","fig-93","fig-94","fig-96"];
+  const curatedAuthor = ["fig-102","fig-88","fig-108","fig-107","fig-90","fig-105","fig-86","fig-93","fig-94","fig-96"];
   const curatedLast = "fig-15";
   let filtered=[], shown=0, currentId=null, opener=null, aboutOpener=null, lazyIO=null;
   const PAGE=24, lb=$("#lightbox"), about=$("#about-modal");
