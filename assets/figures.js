@@ -2927,7 +2927,8 @@ window.FIGURES = [
     "figureRef": "Template 01",
     "figureRefZh": "第1期",
     "dataFile": "resources/author-figures/template-01/data.xlsx",
-    "codeFile": "resources/author-figures/template-01/plot.R"
+    "codeFile": "resources/author-figures/template-01/plot.R",
+    "pythonFile": "resources/author-figures/template-01/plot.py"
   },
   {
     "id": "fig-86",
@@ -2950,7 +2951,8 @@ window.FIGURES = [
     "figureRef": "Template 02",
     "figureRefZh": "第2期",
     "dataFile": "resources/author-figures/template-02/data.xlsx",
-    "codeFile": "resources/author-figures/template-02/plot.R"
+    "codeFile": "resources/author-figures/template-02/plot.R",
+    "pythonFile": "resources/author-figures/template-02/plot.py"
   },
   {
     "id": "fig-87",
@@ -3042,7 +3044,8 @@ window.FIGURES = [
     "figureRef": "Template 06",
     "figureRefZh": "第6期",
     "dataFile": "resources/author-figures/template-06/data.xlsx",
-    "codeFile": "resources/author-figures/template-06/plot.R"
+    "codeFile": "resources/author-figures/template-06/plot.R",
+    "pythonFile": "resources/author-figures/template-06/plot.py"
   },
   {
     "id": "fig-91",
