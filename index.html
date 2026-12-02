@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="从论文真实插图中探索布局，配色与视觉叙事，把研究表达的更清楚">
-  <meta name="figure-atlas-version" content="1796180922">
+  <meta name="figure-atlas-version" content="1796187120">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="看一张好图，找到自己那张的灵感">
   <meta property="og:description" content="从论文真实插图中探索布局，配色与视觉叙事，把研究表达的更清楚">
@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://watermelon-2026.github.io/figure-atlas/">
   <meta property="og:url" content="https://watermelon-2026.github.io/figure-atlas/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/base.css?v=1796180922">
-  <link rel="stylesheet" href="assets/style.css?v=1796180922">
-  <link rel="stylesheet" href="assets/layout.css?v=1796180922">
+  <link rel="stylesheet" href="assets/base.css?v=1796187120">
+  <link rel="stylesheet" href="assets/style.css?v=1796187120">
+  <link rel="stylesheet" href="assets/layout.css?v=1796187120">
 </head>
 <body>
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -48,7 +48,7 @@
   <div class="intro-copy">
     <h1><span data-i18n="hero.title">看一张好图，</span><br class="mobile-break"><span class="title-accent" data-i18n="hero.accent">找到自己那张的灵感</span></h1>
     <p class="hero-description" data-i18n="hero.desc">从论文真实插图中探索布局，配色与视觉叙事，把研究表达的更清楚</p>
-    <div class="collection-stats"><span><b id="stat-figures">84</b><span data-i18n="stat.figures">张图例</span></span><i></i><span><b id="stat-papers">23</b><span data-i18n="stat.papers">篇论文</span></span><i></i><span><b id="stat-types">14</b><span data-i18n="stat.types">类图形</span></span><span class="curated-label" data-i18n="stat.curated">带着理由，看懂好图</span></div>
+    <div class="collection-stats"><span><b id="stat-figures">101</b><span data-i18n="stat.figures">张图例</span></span><i></i><span><b id="stat-papers">23</b><span data-i18n="stat.papers">篇论文</span></span><i></i><span><b id="stat-types">14</b><span data-i18n="stat.types">类图形</span></span><span class="curated-label" data-i18n="stat.curated">带着理由，看懂好图</span></div>
   </div>
   <div class="hero-curation" aria-label="图例精选">
     <button class="hero-preview hp-one" type="button" data-open="fig-07" aria-label="查看六面板系统发育比较"><img src="images/thumb-07.webp" alt="六面板系统发育比较" width="230" height="232"></button>
@@ -62,10 +62,14 @@
       <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" aria-label="搜索图例" data-i18n-ph="search.ph" placeholder="搜索图例或关键词…"><button id="clear-search" class="clear-btn" type="button" aria-label="清空搜索" hidden>×</button><kbd aria-hidden="true">/</kbd></div>
       <button class="random-button" id="random-figure" type="button"><svg class="icon"><use href="#i-spark"/></svg><span data-i18n="random">随机发现</span></button>
     </div>
-    <div class="web-collection-entry">
-      <button class="web-collection-button" id="nav-web-collection" type="button" aria-pressed="false" aria-controls="gallery">
+    <div class="collection-entry">
+      <button class="collection-button" id="nav-web-collection" data-collection-toggle="web-frameworks" type="button" aria-pressed="false" aria-controls="gallery">
         <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
-        <span data-i18n="gallery.web">来源于网络的流程与框架图</span><span id="web-collection-count" class="web-collection-count" aria-hidden="true">40</span>
+        <span data-i18n="gallery.web">来源于网络的流程与框架图</span><span id="web-collection-count" class="collection-count" aria-hidden="true">40</span>
+      </button>
+      <button class="collection-button" id="nav-author-collection" data-collection-toggle="author-figures" type="button" aria-pressed="false" aria-controls="gallery">
+        <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+        <span data-i18n="gallery.author">网站作者孩童时期画的图</span><span id="author-collection-count" class="collection-count" aria-hidden="true">17</span>
       </button>
     </div>
     <div id="academic-filters">
@@ -85,6 +89,7 @@
   <div id="gallery" class="masonry"></div>
   <div id="web-gallery" class="masonry" hidden></div>
   <div id="curated-tail" class="masonry" hidden></div>
+  <div id="author-gallery" class="masonry" hidden></div>
   <div id="sentinel" class="sentinel" hidden><span class="spinner"></span><span data-i18n="loading">加载更多…</span></div>
   <div id="empty" class="empty-state" hidden><svg class="empty-icon icon"><use href="#i-search"/></svg><h3 id="empty-title" data-i18n="empty.title">还没有找到匹配的图例</h3><p id="empty-text" data-i18n="empty.text">试试减少筛选条件，或换一个关键词。</p><button id="reset-all" class="primary-btn" type="button" data-i18n="empty.reset">查看全部灵感</button></div>
   <p id="end-hint" class="end-hint"></p>
@@ -110,14 +115,23 @@
         <p data-i18n="lb.vectorHint">发邮件时请注明此编号，以便获取矢量 PPT 素材。</p>
         <a id="lb-vector-contact" class="paper-link" hidden><span id="lb-vector-email"></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </section>
+      <section id="lb-resources" class="meta-section source-section" hidden>
+        <h3 data-i18n="lb.resources">数据与 R 代码</h3>
+        <p id="lb-resource-issue" class="source-id"></p>
+        <div class="resource-links">
+          <a id="lb-data-download" class="resource-link" download="data.xlsx" hidden><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="lb.dataDownload">下载数据（Excel）</span></a>
+          <a id="lb-code-download" class="resource-link" download="plot.R" hidden><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="lb.codeDownload">下载 R 代码</span></a>
+        </div>
+        <p id="lb-resource-note" class="source-id" hidden></p>
+      </section>
       <div class="detail-actions"><button id="lb-save" class="primary-btn" type="button" aria-pressed="false"><svg class="icon"><use href="#i-bookmark"/></svg><span>收藏灵感</span></button><a id="lb-download" class="ghost-btn detail-download" download aria-label="下载原图" title="下载原图"><svg class="icon"><use href="#i-download"/></svg></a><button id="lb-share" class="ghost-btn" type="button"><svg class="icon"><use href="#i-copy"/></svg><span data-i18n="lb.share">复制链接</span></button></div><p class="small-note saved-note" data-i18n="saved.local">收藏保存在当前浏览器中。</p></aside>
     </div>
   </section>
 </div>
-<div id="about-modal" class="about-modal" hidden><div class="lightbox-backdrop" data-close="about"></div><section class="about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title"><button id="about-close" class="icon-button about-close" type="button" aria-label="关闭说明"><svg class="icon"><use href="#i-close"/></svg></button><p class="eyebrow">ABOUT THE COLLECTION</p><h2 id="about-title" data-i18n="about.title">科研绘图灵感，来自真实图例。</h2><p data-i18n="about.intro">这里关注科研图如何组织信息、呈现关系与讲述研究。概念示意、机制图、系统发育树、多面板结果和环形综述，都可以成为下一张图的起点。</p><div class="about-block"><h3 data-i18n="about.collectionTitle">这一版收录了什么</h3><p data-i18n="about.collection">图库共 84 张图例，收录 23 篇论文的图例和网络参考图。点击图片可查看出处、已核对的许可，以及有编号的矢量 PPT 素材联系方式。</p></div><div class="about-block"><h3 data-i18n="about.useTitle">怎么找到灵感</h3><p data-i18n="about.use">按学科找到相近语境，按图形类型找到表达结构，按设计亮点观察细节。点击图片查看完整图例与来源；用收藏积累自己的参考。筛选状态与单张图例都可通过链接分享。</p></div><div class="about-block"><h3 data-i18n="about.creditTitle">代码与图片来源</h3><p data-i18n="about.credit">本站基于 Top-Conf Figure Gallery 的 MIT 开源代码独立改编，调整了品牌、界面、分类和图片数据。图片的权利归原作者或出版方；许可的原始记录与已核对结果在详情中区分标注。</p><div class="about-links"><a href="https://github.com/qwdwqfwq/topconf-paper-figure-gallery" target="_blank" rel="noopener noreferrer">Top-Conf Figure Gallery ↗</a><a href="LICENSE" target="_blank" rel="noopener">MIT License ↗</a><a href="NOTICE.md" target="_blank" rel="noopener">Original notice ↗</a></div></div><p class="small-note" data-i18n="saved.local">收藏保存在当前浏览器中。</p></section></div>
+<div id="about-modal" class="about-modal" hidden><div class="lightbox-backdrop" data-close="about"></div><section class="about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title"><button id="about-close" class="icon-button about-close" type="button" aria-label="关闭说明"><svg class="icon"><use href="#i-close"/></svg></button><p class="eyebrow">ABOUT THE COLLECTION</p><h2 id="about-title" data-i18n="about.title">科研绘图灵感，来自真实图例。</h2><p data-i18n="about.intro">这里关注科研图如何组织信息、呈现关系与讲述研究。概念示意、机制图、系统发育树、多面板结果和环形综述，都可以成为下一张图的起点。</p><div class="about-block"><h3 data-i18n="about.collectionTitle">这一版收录了什么</h3><p data-i18n="about.collection">图库共 101 张图例，收录 23 篇论文的图例、网络参考图和网站作者早期的绘图。打开详情可查看出处、素材联系方式或下载作者绘图的数据与 R 代码。</p></div><div class="about-block"><h3 data-i18n="about.useTitle">怎么找到灵感</h3><p data-i18n="about.use">按学科找到相近语境，按图形类型找到表达结构，按设计亮点观察细节。点击图片查看完整图例与来源；用收藏积累自己的参考。筛选状态与单张图例都可通过链接分享。</p></div><div class="about-block"><h3 data-i18n="about.creditTitle">代码与图片来源</h3><p data-i18n="about.credit">本站基于 Top-Conf Figure Gallery 的 MIT 开源代码独立改编，调整了品牌、界面、分类和图片数据。图片的权利归原作者或出版方；许可的原始记录与已核对结果在详情中区分标注。</p><div class="about-links"><a href="https://github.com/qwdwqfwq/topconf-paper-figure-gallery" target="_blank" rel="noopener noreferrer">Top-Conf Figure Gallery ↗</a><a href="LICENSE" target="_blank" rel="noopener">MIT License ↗</a><a href="NOTICE.md" target="_blank" rel="noopener">Original notice ↗</a></div></div><p class="small-note" data-i18n="saved.local">收藏保存在当前浏览器中。</p></section></div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="assets/figures.js?v=1796180922"></script>
-<script src="assets/app.js?v=1796180922"></script>
-<script src="assets/update.js?v=1796180922" defer></script>
+<script src="assets/figures.js?v=1796187120"></script>
+<script src="assets/app.js?v=1796187120"></script>
+<script src="assets/update.js?v=1796187120" defer></script>
 </body>
 </html>
