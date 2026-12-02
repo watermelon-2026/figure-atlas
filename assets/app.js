@@ -51,6 +51,7 @@
     "fig-36","fig-37","fig-38","fig-04","fig-07","fig-06","fig-13","fig-10","fig-14","fig-03","fig-11","fig-05",
     "fig-08","fig-09","fig-02","fig-01"
   ];
+  const curatedAuthor = ["fig-88","fig-90","fig-86","fig-93","fig-94","fig-96"];
   const curatedLast = "fig-15";
   let filtered=[], shown=0, currentId=null, opener=null, aboutOpener=null, lazyIO=null;
   const PAGE=24, lb=$("#lightbox"), about=$("#about-modal");
@@ -84,7 +85,12 @@
     return state.q.toLowerCase().split(/\s+/).every(token=>hay.includes(token));
   }
   function sorted(list) {
-    const rank=f=>{const i=curated.indexOf(f.id);return i<0?curated.length+f.order:i;};
+    const authorBrowse=state.view==="all"||state.view===AUTHOR_COLLECTION;
+    const rank=f=>{
+      const order=authorBrowse&&f.collection===AUTHOR_COLLECTION?curatedAuthor:curated;
+      const i=order.indexOf(f.id);
+      return i<0?order.length+f.order:i;
+    };
     const compare=state.sort==="title"?(a,b)=>(a.paperTitle||title(a)).localeCompare(b.paperTitle||title(b)):
       state.sort==="document"?(a,b)=>a.order-b.order:
       (a,b)=>Number(a.id===curatedLast)-Number(b.id===curatedLast)||rank(a)-rank(b);
