@@ -4,7 +4,7 @@
 
 浏览论文插图，按学科、图形类型和设计亮点筛选。收藏保存在当前浏览器中。
 
-「网站作者孩童时期画的图」收录了 17 个绘图示例，均附 R 脚本，其中 3 个也提供 Python 脚本。配套文件按期号存放在 [resources/author-figures](resources/author-figures/)，也可在图例详情页下载。
+「网站作者孩童时期画的图」收录了 20 张图，包括 3 张地图和 17 个附 R 脚本的绘图示例，其中 3 个示例也提供 Python 脚本。配套文件按期号存放在 [resources/author-figures](resources/author-figures/)，也可在图例详情页下载。
 
 网站由 HTML、CSS、JavaScript 和图片组成。GitHub Pages 从发布分支的根目录读取网页；新版提交到该分支后，网站自动更新。
 
