@@ -7,7 +7,8 @@
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
-  const figures = (window.FIGURES || []).slice();
+  if (!Array.isArray(window.FIGURES) || !window.FIGURE_LABELS) return;
+  const figures = window.FIGURES.slice();
   const WEB_COLLECTION = "web-frameworks";
   const AUTHOR_COLLECTION = "author-figures";
   const ACADEMIC_VIEW = "academic";
@@ -16,15 +17,13 @@
     [WEB_COLLECTION]:"gallery.web",
     [AUTHOR_COLLECTION]:"gallery.author"
   };
+  const { domains: DOMAINS, kinds: KINDS, tags: TAGS } = window.FIGURE_LABELS;
   const VECTOR_EMAIL = "lycgosh@stu.xmu.edu.cn";
   const isCollection = key => Object.hasOwn(COLLECTION_LABELS,key);
   const academicFigures = figures.filter(f=>!isCollection(f.collection));
   const primaryFigures = figures.filter(f=>!isCollection(f.collection)||f.id===PRIMARY_LEAD);
   const collections = Object.fromEntries(Object.keys(COLLECTION_LABELS).map(key=>[key,figures.filter(f=>f.collection===key)]));
   const collectionStats = { figures:figures.length, papers:new Set(figures.map(f=>f.doi||f.paperTitle).filter(Boolean)).size };
-  const DOMAINS = { plant:["植物科学","Plant science"], evolution:["演化生物学","Evolution"], biomedical:["生物医学","Biomedicine"], microbiology:["微生物学","Microbiology"], ecology:["生态与环境","Ecology & environment"], computational:["计算与方法","Computational methods"], energy:["能源与交通","Energy & transport"], materials:["材料与化学","Materials & chemistry"] };
-  const KINDS = { mechanism:["概念与机制","Concepts & mechanisms"], pipeline:["流程与框架","Pipelines & frameworks"], phylogeny:["系统发育与分类","Phylogeny & classification"], radial:["环形综述","Radial reviews"], multipanel:["多面板结果","Multi-panel results"], comparison:["对比叙事","Comparative narratives"], sankey:["桑基与流向图","Sankey & flow diagrams"], radar:["雷达图","Radar charts"], map:["地图与空间表达","Maps & spatial views"], distribution:["分布与直方图","Distributions & histograms"], scatter:["散点与趋势图","Scatter & trend plots"], heatmap:["热图与矩阵","Heatmaps & matrices"], donut:["环形与饼图","Donut & pie charts"], plot3d:["三维图","3D plots"] };
-  const TAGS = { layout:["布局构图","Composition"], palette:["配色","Color"], gradient:["渐变","Gradients"], typography:["字体与文字","Typography"], illustration:["插画元素","Illustrations"], geometry:["几何元素","Geometry"], hierarchy:["信息层级","Hierarchy"] };
   const TAG_ALIASES = {layout:"layout arrangement 排版",palette:"palette colour 色彩",gradient:"gradient 渐变色",typography:"font text 文字 字体",illustration:"illustration drawing icon 图标",geometry:"geometric cube circle 立方体 圆形",hierarchy:"hierarchy levels 层次"};
   const I18N = {
     zh:{"skip":"跳到图库","nav.explore":"浏览灵感","nav.saved":"我的收藏","nav.about":"关于图库","eyebrow":"A FIELD GUIDE TO SCIENTIFIC FIGURES","hero.title":"看一张好图，","hero.accent":"找到自己那张的灵感","hero.desc":"从论文真实插图中探索布局，配色与视觉叙事，把研究表达的更清楚","stat.figures":"张图例","stat.papers":"篇论文","stat.types":"类图形","stat.curated":"带着理由，看懂好图","hero.preview":"从细节中发现灵感","search.ph":"搜索图例或关键词…","random":"随机发现","filter.domain":"学科领域","filter.kind":"图形类型","filter.tag":"设计亮点","all":"全部","gallery.all":"全部灵感","gallery.academic":"论文图例","gallery.primary":"常规图例","gallery.web":"来源于网络的流程与框架图","gallery.author":"网站作者孩童时期画的图","gallery.saved":"我的收藏","reset":"清除筛选","sort.label":"排序","sort.curated":"精选顺序","sort.document":"文档顺序","sort.title":"标题 A–Z","loading":"加载更多…","empty.title":"还没有找到匹配的图例","empty.text":"试试减少筛选条件，或换一个关键词。","empty.reset":"查看全部灵感","empty.savedTitle":"从一张好图，开始你的收藏","empty.savedText":"点击图例下方的收藏按钮，积累属于自己的绘图参考。","footer.line":"看懂图的表达，找到自己的画法。","footer.source":"图例来自《图片审美积累》系列文档","footer.about":"收录说明与来源","lb.original":"查看原尺寸图片","lb.reason":"为什么收藏这张图","lb.observe":"绘图观察","lb.design":"设计亮点","lb.source":"来源论文","lb.webSource":"图片来源","lb.resources":"数据与 R 代码","lb.resourcesWithPython":"数据与代码","lb.resourceIssue":"R 语言绘图模板 · {issue}","lb.dataDownload":"下载数据（Excel）","lb.codeDownload":"下载 R 代码","lb.pythonDownload":"下载 Python 代码","lb.webCredit":"来源于小红书博主：{author}（id：{id}）","lb.webUnknown":"图片素材来源于小红书，侵权联系删除","lb.webUnspecified":"网络参考图，出处待确认，侵权联系删除","lb.takedownContact":"联系本站（GitHub）","lb.vectorTitle":"矢量 PPT 素材","lb.vectorNumber":"电脑文件编号：{code}","lb.vectorHint":"发邮件时请注明此编号，以便获取矢量 PPT 素材。","lb.vectorIssue":"申请矢量 PPT 素材：{code}","lb.takedownIssue":"图片来源或移除请求：{id}","lb.vectorIssueBody":"图例：{figure}\n电脑文件编号：{code}\n\n我想获取这张图的矢量 PPT 素材。","lb.takedownIssueBody":"图例：{figure}\n\n请说明需要更正或移除的内容：","lb.paper":"查看论文","lb.licenseLabel":"许可信息 · 文档记录","lb.save":"收藏灵感","lb.saved":"已收藏","lb.share":"复制链接","download":"下载原图","saved.local":"收藏保存在当前浏览器中。","saved.unavailable":"当前浏览器无法持久保存收藏，刷新后可能丢失。","about.title":"科研绘图灵感，来自真实图例。","about.intro":"这里关注科研图如何组织信息、呈现关系与讲述研究。概念示意、机制图、系统发育树、多面板结果和环形综述，都可以成为下一张图的起点。","about.collectionTitle":"这一版收录了什么","about.collection":"图库共 {figures} 张图例，收录 {papers} 篇论文的图例、网络参考图和网站作者早期的绘图。打开详情可查看出处、素材联系方式或下载作者绘图的数据与 R 代码。","about.useTitle":"怎么找到灵感","about.use":"按学科找到相近语境，按图形类型找到表达结构，按设计亮点观察细节。点击图片查看完整图例与来源；用收藏积累自己的参考。筛选状态与单张图例都可通过链接分享。","about.creditTitle":"代码与图片来源","about.credit":"本站基于 Top-Conf Figure Gallery 的 MIT 开源代码独立改编，调整了品牌、界面、分类和图片数据。图片的权利归原作者或出版方；许可的原始记录与已核对结果在详情中区分标注。","count":"{n} / {total} 张图例","end":"已展示 {n} 张灵感 · 看细节，也看整体","noResults":"当前筛选下没有图例","saved.added":"已加入收藏","saved.removed":"已取消收藏","copied":"链接已复制","copyFailed":"复制未完成，请复制地址栏链接。","save":"收藏这张图","unsave":"取消收藏","view":"查看 {title}","prev":"上一张","next":"下一张","close":"关闭","shareFallback":"复制图例链接","reasonLabel":"入选理由","paperCode":"文章编码","lb.licenseVerified":"许可信息 · 已核对出版社","lb.licenseSource":"出版社许可声明","lb.licenseUrl":"许可原文","lb.verifiedAt":"DOI、题目与许可已核对 · {date}"},
@@ -135,6 +134,7 @@
     document.querySelectorAll('[data-i18n="saved.local"]').forEach(el=>el.textContent=t(storageAvailable?"saved.local":"saved.unavailable"));
   }
   function cardHtml(f) {
+    const detailPage=`figures/${encodeURIComponent(f.id)}/`;
     const isSaved=saved.has(f.id);
     const summary=lang==="zh"?(f.reason||f.observation):(f.reasonEn||f.observationEn);
     const inCollection=isCollection(f.collection);
@@ -143,8 +143,8 @@
     const classification=`<span>${escapeHtml(kind)}</span>`+(domain?`<span class="meta-dot" aria-hidden="true">·</span><span>${escapeHtml(domain)}</span>`:"");
     const paperAction=f.paper?`<a class="card-action-link" href="${escapeHtml(f.paper)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("lb.paper"))}${icon("arrow")}</a>`:"";
     return `<article class="card" data-id="${f.id}">
-      <button class="image-open" type="button" data-open="${f.id}" aria-label="${escapeHtml(t("view",{title:title(f)}))}"><span class="img-slot" style="aspect-ratio:${f.width}/${f.height}"><img class="card-img" data-src="${escapeHtml(f.thumbnail)}" data-srcset="${escapeHtml(f.thumbnail)} 1x, ${escapeHtml(f.image)} 2x" width="${f.width}" height="${f.height}" alt="${escapeHtml(title(f))}" decoding="async"><span class="card-image-number">FIG. ${String(f.order).padStart(2,"0")}</span></span></button>
-      <div class="card-body"><div class="card-words"><h3 class="card-title"><button class="title-button" type="button" data-open="${f.id}">${escapeHtml(title(f))}</button></h3><p class="card-reason">${escapeHtml(summary)}</p><p class="card-classification" title="${escapeHtml(classLabel)}">${classification}</p></div><div class="card-actions"><a class="card-action-link" href="${escapeHtml(f.image)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("lb.original"))}${icon("arrow")}</a>${paperAction}<div class="card-icon-actions"><button class="bookmark-button${isSaved?" is-saved":""}" data-save="${f.id}" type="button" aria-pressed="${isSaved}" aria-label="${t(isSaved?"unsave":"save")}">${icon("bookmark")}</button><a class="download-button" href="${escapeHtml(f.image)}" download="${escapeHtml(downloadName(f))}" aria-label="${escapeHtml(t("download"))}" title="${escapeHtml(t("download"))}">${icon("download")}</a></div></div></div>
+      <a class="image-open" href="${detailPage}" data-open="${f.id}" aria-label="${escapeHtml(t("view",{title:title(f)}))}"><span class="img-slot" style="aspect-ratio:${f.width}/${f.height}"><img class="card-img" data-src="${escapeHtml(f.thumbnail)}" data-srcset="${escapeHtml(f.thumbnail)} 1x, ${escapeHtml(f.image)} 2x" width="${f.width}" height="${f.height}" alt="${escapeHtml(title(f))}" decoding="async"><span class="card-image-number">FIG. ${String(f.order).padStart(2,"0")}</span></span></a>
+      <div class="card-body"><div class="card-words"><h3 class="card-title"><a class="title-button" href="${detailPage}" data-open="${f.id}">${escapeHtml(title(f))}</a></h3><p class="card-reason">${escapeHtml(summary)}</p><p class="card-classification" title="${escapeHtml(classLabel)}">${classification}</p></div><div class="card-actions"><a class="card-action-link" href="${escapeHtml(f.image)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("lb.original"))}${icon("arrow")}</a>${paperAction}<div class="card-icon-actions"><button class="bookmark-button${isSaved?" is-saved":""}" data-save="${f.id}" type="button" aria-pressed="${isSaved}" aria-label="${t(isSaved?"unsave":"save")}">${icon("bookmark")}</button><a class="download-button" href="${escapeHtml(f.image)}" download="${escapeHtml(downloadName(f))}" aria-label="${escapeHtml(t("download"))}" title="${escapeHtml(t("download"))}">${icon("download")}</a></div></div></div>
     </article>`;
   }
   /* Original gallery lazy loading, with local thumbnails and no external image requests. */
@@ -344,7 +344,13 @@
   function route() {readUrlState();render(false);const id=figureHash();if(id&&figures.some(f=>f.id===id))openFigure(id,false);else closeFigure(false);}
   let qTimer;
   document.addEventListener("click",e=>{
-    const open=e.target.closest("[data-open]");if(open){openFigure(open.dataset.open);return;}
+    const open=e.target.closest("[data-open]");
+    if(open) {
+      if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      openFigure(open.dataset.open);
+      return;
+    }
     const save=e.target.closest("[data-save]");if(save){toggleSaved(save.dataset.save);return;}
     const chip=e.target.closest("[data-filter]");
     if(chip){

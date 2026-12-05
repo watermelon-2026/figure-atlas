@@ -1,4 +1,42 @@
 /* User-provided source metadata; design labels are editorial annotations. */
+window.FIGURE_LABELS = {
+  "domains": {
+    "plant": ["植物科学", "Plant science"],
+    "evolution": ["演化生物学", "Evolution"],
+    "biomedical": ["生物医学", "Biomedicine"],
+    "microbiology": ["微生物学", "Microbiology"],
+    "ecology": ["生态与环境", "Ecology & environment"],
+    "computational": ["计算与方法", "Computational methods"],
+    "energy": ["能源与交通", "Energy & transport"],
+    "materials": ["材料与化学", "Materials & chemistry"]
+  },
+  "kinds": {
+    "mechanism": ["概念与机制", "Concepts & mechanisms"],
+    "pipeline": ["流程与框架", "Pipelines & frameworks"],
+    "phylogeny": ["系统发育与分类", "Phylogeny & classification"],
+    "radial": ["环形综述", "Radial reviews"],
+    "multipanel": ["多面板结果", "Multi-panel results"],
+    "comparison": ["对比叙事", "Comparative narratives"],
+    "sankey": ["桑基与流向图", "Sankey & flow diagrams"],
+    "radar": ["雷达图", "Radar charts"],
+    "map": ["地图与空间表达", "Maps & spatial views"],
+    "distribution": ["分布与直方图", "Distributions & histograms"],
+    "scatter": ["散点与趋势图", "Scatter & trend plots"],
+    "heatmap": ["热图与矩阵", "Heatmaps & matrices"],
+    "donut": ["环形与饼图", "Donut & pie charts"],
+    "plot3d": ["三维图", "3D plots"]
+  },
+  "tags": {
+    "layout": ["布局构图", "Composition"],
+    "palette": ["配色", "Color"],
+    "gradient": ["渐变", "Gradients"],
+    "typography": ["字体与文字", "Typography"],
+    "illustration": ["插画元素", "Illustrations"],
+    "geometry": ["几何元素", "Geometry"],
+    "hierarchy": ["信息层级", "Hierarchy"]
+  }
+};
+
 window.FIGURES = [
   {
     "id": "fig-01",

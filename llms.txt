@@ -1,0 +1,9 @@
+# Figure Atlas
+
+> 科研绘图灵感库。图例附有绘图观察和来源说明。
+
+## 图集入口
+
+- [图库首页](https://watermelon-2026.github.io/figure-atlas/)
+- [图例数据 JSON](https://watermelon-2026.github.io/figure-atlas/figures.json)
+- [全部图例详情页的站点地图](https://watermelon-2026.github.io/figure-atlas/sitemap.xml)
