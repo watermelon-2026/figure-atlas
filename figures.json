@@ -1,5 +1,5 @@
 {
-  "version": 1796558722,
+  "version": 1796559704,
   "siteUrl": "https://watermelon-2026.github.io/figure-atlas/",
   "labels": {
     "domains": {
@@ -4310,6 +4310,92 @@
       "thumbnail": "images/thumb-124.webp",
       "downloadName": "FigureAtlas_fig-124.webp",
       "detailUrl": "figures/fig-124/"
+    },
+    {
+      "id": "fig-125",
+      "image": "images/fig-125-copper-tailings-fig2.webp",
+      "sourceDocument": "s41893-026-01795-x (1).pdf",
+      "paperTitle": "Global copper tailings distribution and projection",
+      "domains": [
+        "ecology",
+        "materials"
+      ],
+      "kind": "multipanel",
+      "tags": [
+        "layout",
+        "palette",
+        "hierarchy"
+      ],
+      "authorCredit": "Dongfang Guo, Yong Geng, He Xu & Paul Triolo",
+      "journal": "Nature Sustainability",
+      "year": 2026,
+      "doi": "10.1038/s41893-026-01795-x",
+      "paper": "https://doi.org/10.1038/s41893-026-01795-x",
+      "licenseKind": "rights-reserved",
+      "licenseNote": "© 作者 2026，独占许可授予 Springer Nature Limited。",
+      "licenseNoteEn": "© The Author(s), under exclusive licence to Springer Nature Limited 2026.",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-06",
+      "licenseSource": "https://www.nature.com/articles/s41893-026-01795-x",
+      "note": "从论文 PDF 的完整图版提取。",
+      "noteEn": "Extracted from the complete figure in the article PDF.",
+      "title": "跨洲、国家与治理情景的铜尾矿趋势",
+      "titleEn": "Copper tailings trends across continents, countries and scenarios",
+      "reason": "用一张主图展示洲际趋势，再通过国家小图和情景面板分层展开。",
+      "reasonEn": "A main panel shows continental trends, followed by country-level small multiples and a separate scenario panel.",
+      "observation": "堆叠面积图中的饼图沿用洲际配色，显示关键年份的构成。下方五个小图共用同一时间范围，右侧面板对照未来情景。",
+      "observationEn": "Inset pie charts retain the continental colors to show composition at selected years. Five small multiples share a time range, and the right panel compares future scenarios.",
+      "order": 125,
+      "figureRef": "Figure 2",
+      "figureRefZh": "图 2",
+      "width": 2601,
+      "height": 1522,
+      "thumbnail": "images/thumb-125.webp",
+      "downloadName": "FigureAtlas_fig-125.webp",
+      "detailUrl": "figures/fig-125/"
+    },
+    {
+      "id": "fig-126",
+      "image": "images/fig-126-copper-tailings-fig3.webp",
+      "sourceDocument": "s41893-026-01795-x (1).pdf",
+      "paperTitle": "Global copper tailings distribution and projection",
+      "domains": [
+        "ecology",
+        "materials"
+      ],
+      "kind": "multipanel",
+      "tags": [
+        "layout",
+        "palette",
+        "hierarchy"
+      ],
+      "authorCredit": "Dongfang Guo, Yong Geng, He Xu & Paul Triolo",
+      "journal": "Nature Sustainability",
+      "year": 2026,
+      "doi": "10.1038/s41893-026-01795-x",
+      "paper": "https://doi.org/10.1038/s41893-026-01795-x",
+      "licenseKind": "rights-reserved",
+      "licenseNote": "© 作者 2026，独占许可授予 Springer Nature Limited。",
+      "licenseNoteEn": "© The Author(s), under exclusive licence to Springer Nature Limited 2026.",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-06",
+      "licenseSource": "https://www.nature.com/articles/s41893-026-01795-x",
+      "note": "从论文 PDF 的完整图版提取。",
+      "noteEn": "Extracted from the complete figure in the article PDF.",
+      "title": "铜消费、尾矿产生与尾矿库风险",
+      "titleEn": "Copper use, tailings generation and tailings storage risks",
+      "reason": "把双环构成图与四象限气泡图并排，先比较消费和尾矿产生的份额，再看各国风险。",
+      "reasonEn": "A double-ring composition chart compares consumption and tailings shares alongside a quadrant chart of country-level risks.",
+      "observation": "左侧双环对照发达国家与发展中国家的铜消费和尾矿产生份额。右侧横纵轴分别表示自然风险与人为风险，气泡大小表示尾矿产生量的相对规模。",
+      "observationEn": "The rings compare copper consumption and tailings generation shares in developed and developing countries. Bubble positions represent natural and human risks, and bubble size represents the relative amount of tailings generated.",
+      "order": 126,
+      "figureRef": "Figure 3",
+      "figureRefZh": "图 3",
+      "width": 2601,
+      "height": 1187,
+      "thumbnail": "images/thumb-126.webp",
+      "downloadName": "FigureAtlas_fig-126.webp",
+      "detailUrl": "figures/fig-126/"
     }
   ]
 }
