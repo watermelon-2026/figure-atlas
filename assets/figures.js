@@ -33,7 +33,8 @@ window.FIGURE_LABELS = {
     "typography": ["字体与文字", "Typography"],
     "illustration": ["插画元素", "Illustrations"],
     "geometry": ["几何元素", "Geometry"],
-    "hierarchy": ["信息层级", "Hierarchy"]
+    "hierarchy": ["信息层级", "Hierarchy"],
+    "hand-drawn": ["手画线条", "Hand-drawn lines"]
   }
 };
 
@@ -3768,5 +3769,155 @@ window.FIGURES = [
     "height": 1045,
     "thumbnail": "images/thumb-116.webp",
     "downloadName": "FigureAtlas_fig-116.webp"
+  },
+  {
+    "id": "fig-117",
+    "image": "images/fig-117-j010.png",
+    "sourceDocument": "J-010.jpg",
+    "reason": "用同心轨道整理多层数据，把颜色留给图中央的关联连线。",
+    "reasonEn": "Concentric tracks organize several layers of data, leaving stronger colors for the links in the center.",
+    "title": "染色体环形图中的多层数据轨道",
+    "titleEn": "Multilayer tracks in a circular chromosome plot",
+    "domains": [
+      "evolution"
+    ],
+    "kind": "donut",
+    "tags": [
+      "layout",
+      "palette",
+      "hierarchy"
+    ],
+    "observation": "外圈标出 19 条染色体及其刻度，同色轨道便于逐层阅读，中心的彩色连线呈现不同区段之间的关系。",
+    "observationEn": "The outer ring labels and scales 19 chromosomes. Consistent colors organize the inner tracks, and colored ribbons link segments across the center.",
+    "order": 117,
+    "figureRef": "Panel D",
+    "figureRefZh": "分图 D",
+    "licenseKind": "unspecified",
+    "licenseNote": "原论文及图片许可待核实。",
+    "licenseNoteEn": "The original paper and image license are pending verification.",
+    "width": 808,
+    "height": 765,
+    "thumbnail": "images/thumb-117.webp",
+    "downloadName": "FigureAtlas_fig-117.png"
+  },
+  {
+    "id": "fig-118",
+    "image": "images/fig-118-j018.webp",
+    "sourceDocument": "J-018.webp",
+    "reason": "用左右色区区分智能体与环境，居中的两根手画箭头让行动与奖励的反馈循环一眼可见。",
+    "reasonEn": "Color separates the agent from its environment, and two hand-drawn arrows make the action and reward loop easy to follow.",
+    "paperTitle": "The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+    "title": "智能体与环境的行动和奖励循环",
+    "titleEn": "The action–reward loop between an agent and its environment",
+    "domains": [
+      "computational"
+    ],
+    "kind": "pipeline",
+    "tags": [
+      "layout",
+      "gradient",
+      "hand-drawn"
+    ],
+    "observation": "先从中央读行动和奖励的两个方向，再向左看六种智能体能力、向右看应用场景。",
+    "observationEn": "Read the opposing action and reward arrows first, then move left to agent capabilities and right to application settings.",
+    "order": 118,
+    "authorCredit": "Guibin Zhang, Hejia Geng, Xiaohang Yu et al.",
+    "journal": "Transactions on Machine Learning Research",
+    "year": 2026,
+    "doi": "10.48550/arXiv.2509.02547",
+    "paper": "https://arxiv.org/html/2509.02547v5#S3.F3",
+    "figureRef": "Figure 3",
+    "figureRefZh": "图 3",
+    "licenseKind": "cc-by",
+    "licenseNote": "CC BY 4.0（arXiv 版本）",
+    "licenseNoteEn": "CC BY 4.0 (arXiv version)",
+    "licenseVerified": true,
+    "verifiedAt": "2026-12-06",
+    "licenseSource": "https://arxiv.org/abs/2509.02547v5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 2048,
+    "height": 815,
+    "thumbnail": "images/thumb-118.webp",
+    "downloadName": "FigureAtlas_fig-118.webp"
+  },
+  {
+    "id": "fig-119",
+    "image": "images/fig-119-j019.webp",
+    "sourceDocument": "J-019.webp",
+    "reason": "一条渐变箭头串起三个阶段，带手画边框的案例卡片沿主轴上下展开。",
+    "reasonEn": "A gradient arrow connects three stages, with hand-drawn case cards placed above and below the main axis.",
+    "paperTitle": "The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+    "title": "智能体工具调用的三阶段演进",
+    "titleEn": "Three stages in the evolution of agentic tool use",
+    "domains": [
+      "computational"
+    ],
+    "kind": "pipeline",
+    "tags": [
+      "layout",
+      "gradient",
+      "hand-drawn"
+    ],
+    "observation": "虚线标出阶段边界，分布在主轴两侧的案例用短箭头接回对应位置，便于沿时间顺序浏览。",
+    "observationEn": "Dashed dividers mark the stages, and short arrows tie the examples on either side to their positions on the timeline.",
+    "order": 119,
+    "authorCredit": "Guibin Zhang, Hejia Geng, Xiaohang Yu et al.",
+    "journal": "Transactions on Machine Learning Research",
+    "year": 2026,
+    "doi": "10.48550/arXiv.2509.02547",
+    "paper": "https://arxiv.org/html/2509.02547v5#S3.F4",
+    "figureRef": "Figure 4 (Figure 5 in arXiv v1–v3)",
+    "figureRefZh": "图 4（arXiv v1–v3 为图 5）",
+    "licenseKind": "cc-by",
+    "licenseNote": "CC BY 4.0（arXiv 版本）",
+    "licenseNoteEn": "CC BY 4.0 (arXiv version)",
+    "licenseVerified": true,
+    "verifiedAt": "2026-12-06",
+    "licenseSource": "https://arxiv.org/abs/2509.02547v5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 2047,
+    "height": 530,
+    "thumbnail": "images/thumb-119.webp",
+    "downloadName": "FigureAtlas_fig-119.webp"
+  },
+  {
+    "id": "fig-120",
+    "image": "images/fig-120-j020.webp",
+    "sourceDocument": "J-020.webp",
+    "reason": "用内圈和扇区建立总览，再用两侧的示例框解释具体机制。",
+    "reasonEn": "An inner circle and radial sectors establish the overview, while side panels illustrate individual mechanisms.",
+    "paperTitle": "The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+    "title": "强化学习如何支持智能体的六类能力",
+    "titleEn": "How reinforcement learning supports six agent capabilities",
+    "domains": [
+      "computational"
+    ],
+    "kind": "radial",
+    "tags": [
+      "layout",
+      "hierarchy",
+      "illustration"
+    ],
+    "observation": "中心圆给出主题，扇区归纳六类能力，外侧示例通过虚线与对应能力相连。",
+    "observationEn": "The center states the theme, the sectors group six capabilities, and dashed connectors link each side example to its capability.",
+    "order": 120,
+    "authorCredit": "Guibin Zhang, Hejia Geng, Xiaohang Yu et al.",
+    "journal": "Transactions on Machine Learning Research",
+    "year": 2026,
+    "doi": "10.48550/arXiv.2509.02547",
+    "paper": "https://arxiv.org/html/2509.02547v5#S3.F5",
+    "figureRef": "Figure 5",
+    "figureRefZh": "图 5",
+    "licenseKind": "cc-by",
+    "licenseNote": "CC BY 4.0（arXiv 版本）",
+    "licenseNoteEn": "CC BY 4.0 (arXiv version)",
+    "licenseVerified": true,
+    "verifiedAt": "2026-12-06",
+    "licenseSource": "https://arxiv.org/abs/2509.02547v5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 2048,
+    "height": 1071,
+    "thumbnail": "images/thumb-120.webp",
+    "downloadName": "FigureAtlas_fig-120.webp"
   }
 ];
