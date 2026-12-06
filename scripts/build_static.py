@@ -167,7 +167,7 @@ def render_detail(figure, labels, site_url, version):
     if figure.get("computerFileCode"):
         sections.append(detail_section(
             "矢量 PPT 素材",
-            paragraph(f'电脑文件编号 {figure["computerFileCode"]}'),
+            paragraph(f'电脑文件编号：{figure["computerFileCode"]}'),
             anchor(f'../../#f={figure["id"]}', "在图库查看素材联系方式"),
         ))
     metadata = "\n".join(filter(None, sections))
