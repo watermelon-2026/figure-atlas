@@ -9,7 +9,8 @@
   body { height:100dvh; overflow:hidden; }
   #page-shell { height:100dvh; overflow:hidden; }
   .exploration-shell {
-    max-width:1880px;
+    width:100%;
+    max-width:none;
     height:100%;
     margin:0 auto;
     padding:24px 40px;
