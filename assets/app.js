@@ -375,7 +375,11 @@
     const area=document.createElement("textarea");area.value=value;area.setAttribute("readonly","");area.style.cssText="position:fixed;opacity:0;pointer-events:none;";
     const focus=document.activeElement;document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand("copy");}catch(_){}area.remove();focus?.focus({preventScroll:true});return ok;
   }
-  function resetFilters() {state.domain=state.kind=state.tag="all";state.q="";render();}
+  function resetFilters() {
+    state.domain=state.kind=state.tag="all";state.q="";
+    if(state.view===ACADEMIC_VIEW)state.view="all";
+    render();
+  }
   function setView(view) {state.view=view;state.domain=state.kind=state.tag="all";state.q="";render();}
   function localize() {
     document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.title=[t("hero.title"),t("hero.accent")].join(lang==="zh"?"":" ");
@@ -398,12 +402,14 @@
     const save=e.target.closest("[data-save]");if(save){toggleSaved(save.dataset.save);return;}
     const chip=e.target.closest("[data-filter]");
     if(chip){
+      const {filter,value}=chip.dataset;
       if(isCollection(state.view)){
         clearTimeout(qTimer);
-        state.view=ACADEMIC_VIEW;
+        state.view=value==="all"?"all":ACADEMIC_VIEW;
         state.q="";
       }
-      state[chip.dataset.filter]=chip.dataset.value;
+      state[filter]=value;
+      if(state.view===ACADEMIC_VIEW&&value==="all"&&!hasAcademicFilters())state.view="all";
       render();return;
     }
     const close=e.target.closest("[data-close]");if(close){close.dataset.close==="figure"?closeFigure():closeAbout();return;}
