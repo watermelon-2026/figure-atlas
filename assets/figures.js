@@ -4348,5 +4348,46 @@ window.FIGURES = [
     "width": 2160,
     "height": 1767,
     "downloadName": "FigureAtlas_fig-130.png"
+  },
+  {
+    "id": "fig-131",
+    "image": "images/fig-131-asian-water-tower-water-balance-fig1.webp",
+    "thumbnail": "images/thumb-131.webp",
+    "order": 131,
+    "paperTitle": "Understanding the Asian water tower requires a redesigned precipitation observation strategy",
+    "authorCredit": "Chiyuan Miao, Walter W. Immerzeel, Baiqing Xu, Kun Yang, Qingyun Duan & Xin Li",
+    "journal": "PNAS",
+    "year": 2024,
+    "doi": "10.1073/pnas.2403557121",
+    "paper": "https://doi.org/10.1073/pnas.2403557121",
+    "figureRef": "Figure 1",
+    "figureRefZh": "图 1",
+    "licenseKind": "cc-by-nc-nd",
+    "licenseNote": "CC BY-NC-ND 4.0；署名、非商业使用、不得分发改编版本。© 原作者 2024。",
+    "licenseNoteEn": "CC BY-NC-ND 4.0; attribution, noncommercial use, and no distribution of adaptations. © The Author(s) 2024.",
+    "licenseSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161786/pdf/#page=1",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "title": "亚洲水塔的三种水量平衡悖论",
+    "titleEn": "Three water-balance paradoxes in the Asian water tower",
+    "domains": [
+      "ecology"
+    ],
+    "kind": "map",
+    "tags": [
+      "layout",
+      "hierarchy",
+      "palette"
+    ],
+    "reason": "用同一张地形图串联三种观测证据，让读者先看到异常发生在哪里，再看指标为何不合理。",
+    "reasonEn": "One relief map ties together three lines of observation, showing where the anomalies occur before explaining why they are surprising.",
+    "observation": "站点旁的小柱图对比降水与实际蒸散，彩色圆点标示径流系数，下方成对圆点比较冰川积雪水当量与附近站点降水。底部三条短注解与图中编号对应。",
+    "observationEn": "Inset bars compare precipitation with actual evapotranspiration at selected stations, colored dots mark runoff coefficients, and paired circles compare glacier snow water equivalent with nearby precipitation records. Three short notes match the numbered callouts.",
+    "note": "完整提取论文第 2 页内嵌的图 1，原尺寸无损转为 WebP，未裁切或重绘。",
+    "noteEn": "The complete Figure 1 raster was extracted from page 2 and encoded as lossless WebP at its original dimensions. No cropping or redrawing.",
+    "licenseVerified": true,
+    "verifiedAt": "2026-12-16",
+    "width": 2103,
+    "height": 1388,
+    "downloadName": "FigureAtlas_fig-131.webp"
   }
 ];
