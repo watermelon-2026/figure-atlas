@@ -4306,5 +4306,47 @@ window.FIGURES = [
     "width": 2060,
     "height": 1255,
     "downloadName": "FigureAtlas_fig-129.jpg"
+  },
+  {
+    "id": "fig-130",
+    "image": "images/fig-130-global-precipitation-gauge-density-fig2.png",
+    "thumbnail": "images/thumb-130.png",
+    "order": 130,
+    "paperTitle": "Precipitation observing network gaps limit climate change impact assessment",
+    "authorCredit": "Jiajia Su, Chiyuan Miao, Francis Zwiers et al.",
+    "journal": "Nature",
+    "year": 2026,
+    "doi": "10.1038/s41586-026-10300-5",
+    "paper": "https://www.nature.com/articles/s41586-026-10300-5",
+    "figureRef": "Figure 2",
+    "figureRefZh": "图 2",
+    "licenseKind": "cc-by-nc-nd",
+    "licenseNote": "CC BY-NC-ND 4.0；署名、非商业使用、不得分发改编版本。© 原作者 2026。",
+    "licenseNoteEn": "CC BY-NC-ND 4.0; attribution, noncommercial use, and no distribution of adaptations. © The Author(s) 2026.",
+    "licenseSource": "https://www.nature.com/articles/s41586-026-10300-5#rightslink",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "title": "全球降水观测站密度与 WMO 标准对比",
+    "titleEn": "Global precipitation gauge density compared with WMO standards",
+    "domains": [
+      "ecology"
+    ],
+    "kind": "comparison",
+    "tags": [
+      "layout",
+      "hierarchy",
+      "geometry",
+      "palette"
+    ],
+    "reason": "并排的两张环形柱状图比较所有站与长时序站的覆盖差距，下方用分面散点图交代差距背后的密度分布。",
+    "reasonEn": "Paired circular bar charts compare coverage gaps for all gauges and long-term gauges. Faceted dot plots below show the density distributions behind those gaps.",
+    "observation": "两张环形图沿用相同的洲际分组和地形顺序，以蓝、橙区分未达标和达标的面积比例。下图用圆点表示网格内的站点密度、菱形标记均值、绿色虚线标出各地形的 WMO 最低密度标准。",
+    "observationEn": "Both circular charts use the same continent groups and terrain order, with blue and orange showing the shares of area below and at or above the standard. Below, dots show grid-cell densities, diamonds mark means, and dashed green lines show WMO minimums for each terrain type.",
+    "note": "使用《自然》发布的完整高清图 2 和官方缩略图，未裁切或重绘。",
+    "noteEn": "The publisher’s complete Figure 2 PNG and official thumbnail are reproduced without cropping or redrawing.",
+    "licenseVerified": true,
+    "verifiedAt": "2026-12-16",
+    "width": 2160,
+    "height": 1767,
+    "downloadName": "FigureAtlas_fig-130.png"
   }
 ];
