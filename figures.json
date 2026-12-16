@@ -1,5 +1,5 @@
 {
-  "version": 1797405990,
+  "version": 1797406254,
   "siteUrl": "https://watermelon-2026.github.io/figure-atlas/",
   "labels": {
     "domains": {
@@ -4439,6 +4439,93 @@
       "order": 127,
       "downloadName": "FigureAtlas_fig-127.webp",
       "detailUrl": "figures/fig-127/"
+    },
+    {
+      "id": "fig-128",
+      "image": "images/fig-128-marine-climate-refugia-fig1.jpg",
+      "thumbnail": "images/thumb-128.webp",
+      "order": 128,
+      "sourceDocument": "Identifying_marine_climate_refugia.pdf",
+      "paperTitle": "Identifying marine climate refugia to advance climate-smart conservation",
+      "authorCredit": "Marina Sanz-Martín et al.；Illustration: Andrea Dingeldein",
+      "journal": "Trends in Ecology & Evolution",
+      "year": 2026,
+      "doi": "10.1016/j.tree.2026.04.007",
+      "paper": "https://www.sciencedirect.com/science/article/pii/S0169534726000807",
+      "figureRef": "Figure 1",
+      "figureRefZh": "图 1",
+      "licenseKind": "cc-by",
+      "licenseNote": "CC BY 4.0；© 原作者 2026。插图：Andrea Dingeldein。",
+      "licenseNoteEn": "CC BY 4.0; © The Author(s) 2026. Illustration by Andrea Dingeldein.",
+      "licenseSource": "https://digital.csic.es/handle/10261/432197",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "海洋气候避难所的剖面示意图",
+      "titleEn": "A cross-section of marine climate refugia",
+      "domains": [
+        "ecology"
+      ],
+      "kind": "mechanism",
+      "tags": [
+        "illustration",
+        "gradient",
+        "layout"
+      ],
+      "reason": "用一张从天空到海底的剖面，把四类缓冲过程放进同一个海洋场景。",
+      "reasonEn": "One cross-section from sky to seabed places four buffering processes in the same marine scene.",
+      "observation": "冷暖渐变把温度变化铺在水体里，箭头表示上升流和生物移动，文字就近解释云层、海流、生物和水深地形各自的作用。",
+      "observationEn": "Warm-to-cool colors show temperature contrasts. Arrows indicate upwelling and movement, while nearby annotations explain the roles of clouds, currents, organisms, and seabed structure.",
+      "note": "使用出版社图 1 原始高清 JPEG，未裁切或重绘。",
+      "noteEn": "Publisher’s full-resolution Figure 1 JPEG, uncropped and unaltered.",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-16",
+      "width": 2500,
+      "height": 2590,
+      "downloadName": "FigureAtlas_fig-128.jpg",
+      "detailUrl": "figures/fig-128/"
+    },
+    {
+      "id": "fig-129",
+      "image": "images/fig-129-drought-indices-timeline-fig4.jpg",
+      "thumbnail": "images/thumb-129.webp",
+      "order": 129,
+      "sourceDocument": "2025WR041987.pdf",
+      "paperTitle": "A Century of Drought Research (1900–2023): Scientific Developments, Methodological Innovations, and Emerging Frontiers",
+      "authorCredit": "Amitesh Sabut & Ashok Mishra",
+      "journal": "Water Resources Research",
+      "year": 2026,
+      "doi": "10.1029/2025WR041987",
+      "paper": "https://doi.org/10.1029/2025WR041987",
+      "figureRef": "Figure 4",
+      "figureRefZh": "图 4",
+      "licenseKind": "cc-by-nc-nd",
+      "licenseNote": "CC BY-NC-ND 4.0；署名、非商业使用、不得分发改编版本。© 原作者 2026。",
+      "licenseNoteEn": "CC BY-NC-ND 4.0; attribution, noncommercial use, and no distribution of adaptations. © The Author(s) 2026.",
+      "licenseSource": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2025WR041987",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "title": "干旱监测指数的百年气泡时间轴",
+      "titleEn": "A century of drought indices on a bubble timeline",
+      "domains": [
+        "ecology"
+      ],
+      "kind": "comparison",
+      "tags": [
+        "layout",
+        "hierarchy",
+        "geometry",
+        "palette"
+      ],
+      "reason": "把指标出现的年份和被研究采用的热度放进同一张图，又不挤乱标签。",
+      "reasonEn": "The timeline shows when each index appeared and how often studies referenced it, without crowding the labels.",
+      "observation": "圆点的位置是指标提出的时间，圆的大小表示截至 2023 年引用该指数的出版物数量；标注分布在时间轴上下，给密集年代留出阅读空间。",
+      "observationEn": "Horizontal position marks the introduction of each index, bubble size shows the number of publications referencing it through 2023, and labels alternate above and below the axis to reduce crowding.",
+      "note": "从论文 PDF 无损提取整张图 4 的内嵌 JPEG，未裁切或重绘；仅缩放生成预览。",
+      "noteEn": "Complete embedded Figure 4 JPEG extracted from the article PDF without recompression, cropping, or redrawing; the preview is only resized.",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-16",
+      "width": 2060,
+      "height": 1255,
+      "downloadName": "FigureAtlas_fig-129.jpg",
+      "detailUrl": "figures/fig-129/"
     }
   ]
 }
