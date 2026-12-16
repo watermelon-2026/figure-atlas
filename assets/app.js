@@ -67,6 +67,10 @@
     return f.collection===WEB_COLLECTION?1:0;
   }
   const desktopMedia=typeof window.matchMedia==="function"?window.matchMedia("(min-width:981px)"):null;
+  const wideMedia=typeof window.matchMedia==="function"?window.matchMedia("(min-width:1400px)"):null;
+  const recentHome=()=>state.view==="all"&&state.sort==="curated"&&!hasAcademicFilters()&&!state.q;
+  const homeLaneCount=()=>recentHome()?(wideMedia?.matches?3:desktopMedia?.matches?2:0):0;
+  let homeLanes=[], homeLaneById=new Map();
   const scrollRoot=()=>desktopMedia?.matches?$("#main"):null;
   let pageIO=null;
 
@@ -99,6 +103,30 @@
       state.sort==="document"?(a,b)=>a.order-b.order:
       (a,b)=>Number(a.id===curatedLast)-Number(b.id===curatedLast)||rank(a)-rank(b);
     return list.slice().sort((a,b)=>browseGroup(a)-browseGroup(b)||compare(a,b));
+  }
+  function prioritizeHome(list, laneCount) {
+    if(!recentHome())return list;
+    const main=list.filter(f=>browseGroup(f)===0);
+    const rest=list.filter(f=>browseGroup(f)!==0);
+    // Keep the five original featured cards at the start of the main gallery.
+    const opening=new Set([PRIMARY_LEAD,...curated.slice(0,4)]);
+    const pinned=main.filter(f=>opening.has(f.id));
+    const newest=items=>items.slice().sort((a,b)=>b.order-a.order);
+    if(!laneCount)return [...pinned,...newest(main.filter(f=>!opening.has(f.id))),...rest];
+    const left=main.slice(0,Math.ceil(main.length/laneCount));
+    const leftIds=new Set(left.map(f=>f.id));
+    const right=newest(main.filter(f=>!leftIds.has(f.id)));
+    const lanes=[left,...Array.from({length:laneCount-1},(_,i)=>
+      right.filter((_,j)=>j%(laneCount-1)===i))];
+    const ordered=[];
+    for(let i=0;i<Math.max(...lanes.map(lane=>lane.length));i++) {
+      lanes.forEach((lane,column)=>{
+        if(!lane[i])return;
+        homeLaneById.set(lane[i].id,column);
+        ordered.push(lane[i]);
+      });
+    }
+    return [...ordered,...rest];
   }
   function makeChips(containerId,key,catalog) {
     const box=$(containerId);
@@ -168,7 +196,11 @@
     // Separate grids keep the groups in order across masonry columns.
     galleries.forEach((container,group)=>{
       const cards=slice.filter(f=>browseGroup(f)===group);
-      if(cards.length){container.hidden=false;appendCards(container,cards);}
+      if(!cards.length)return;
+      container.hidden=false;
+      if(group===0&&homeLanes.length) {
+        homeLanes.forEach((lane,i)=>appendCards(lane,cards.filter(f=>homeLaneById.get(f.id)===i)));
+      } else appendCards(container,cards);
     });
     shown+=slice.length;
     const atEnd=shown>=filtered.length;
@@ -180,8 +212,20 @@
     if(lazyIO){lazyIO.disconnect();lazyIO=null;}
     const catalog=isCollection(state.view)?collections[state.view]:
       state.view===ACADEMIC_VIEW?(hasAcademicFilters()?academicFigures:primaryFigures):figures;
-    filtered=sorted(catalog.filter(matches));
+    const laneCount=homeLaneCount();
+    homeLaneById=new Map();
+    filtered=prioritizeHome(sorted(catalog.filter(matches)),laneCount);
     galleries.forEach((container,group)=>{container.replaceChildren();container.hidden=group!==0;});
+    const mainGallery=galleries[0];
+    mainGallery.classList.toggle("home-lanes",laneCount>0);
+    if(laneCount)mainGallery.style.setProperty("--home-lanes",laneCount);
+    else mainGallery.style.removeProperty("--home-lanes");
+    homeLanes=Array.from({length:laneCount},()=>{
+      const lane=document.createElement("div");
+      lane.className="home-lane";
+      mainGallery.append(lane);
+      return lane;
+    });
     shown=0;
     $("#empty").hidden=filtered.length>0;$("#result-count").textContent=t("count",{n:filtered.length,total:catalog.length});
     syncUi();appendChunk();if(updateUrl){if(scrollRoot())$("#main").scrollTop=0;writeUrl("replaceState",location.hash);}
@@ -202,10 +246,10 @@
     window.addEventListener("scroll",loadMoreOnScroll,{passive:true});
     $("#main").addEventListener("scroll",loadMoreOnScroll,{passive:true});
   }
-  if(desktopMedia) {
+  for(const media of [desktopMedia,wideMedia].filter(Boolean)) {
     const changeLayout=()=>{setupPageObserver();render(false);};
-    if(desktopMedia.addEventListener)desktopMedia.addEventListener("change",changeLayout);
-    else if(desktopMedia.addListener)desktopMedia.addListener(changeLayout);
+    if(media.addEventListener)media.addEventListener("change",changeLayout);
+    else if(media.addListener)media.addListener(changeLayout);
   }
 
   /* Shareable URL state adapted from the original gallery. Unknown parameters are preserved. */
