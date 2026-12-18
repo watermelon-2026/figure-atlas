@@ -1,5 +1,5 @@
 {
-  "version": 1797560587,
+  "version": 1797591524,
   "siteUrl": "https://watermelon-2026.github.io/figure-atlas/",
   "labels": {
     "domains": {
@@ -30,6 +30,10 @@
       "energy": [
         "能源与交通",
         "Energy & transport"
+      ],
+      "physics": [
+        "物理学",
+        "Physics"
       ],
       "materials": [
         "材料与化学",
@@ -4703,6 +4707,48 @@
       "height": 1396,
       "downloadName": "FigureAtlas_fig-133.png",
       "detailUrl": "figures/fig-133/"
+    },
+    {
+      "id": "fig-134",
+      "image": "images/fig-134-environmental-memory-work-fig4.png",
+      "thumbnail": "images/thumb-134.png",
+      "order": 134,
+      "paperTitle": "The extraction of work from hidden degrees of freedom",
+      "authorCredit": "Lokesh Muruga, Felix Ginot, Sarah A. M. Loos & Clemens Bechinger",
+      "journal": "Nature Physics",
+      "year": 2026,
+      "doi": "10.1038/s41567-026-03442-w",
+      "paper": "https://www.nature.com/articles/s41567-026-03442-w#Fig4",
+      "figureRef": "Figure 4",
+      "figureRefZh": "图 4",
+      "licenseKind": "cc-by",
+      "licenseNote": "CC BY 4.0；须注明原作者、来源和许可，若有改动须注明。© 原作者 2026。",
+      "licenseNoteEn": "CC BY 4.0; give credit, cite the source and license, and indicate any changes. © The Author(s) 2026.",
+      "licenseSource": "https://www.nature.com/articles/s41567-026-03442-w#rightslink",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "环境记忆如何影响提取功",
+      "titleEn": "How environmental memory affects work extraction",
+      "domains": [
+        "physics"
+      ],
+      "kind": "multipanel",
+      "tags": [
+        "layout",
+        "palette",
+        "hierarchy"
+      ],
+      "reason": "两张并排曲线图分别比较测量间隔和测量结果。两边都用归一化基准线作参照，再用嵌图补充最优间隔与绝对取功量。",
+      "reasonEn": "The paired panels separate measurement delay from measurement outcome. A common normalized benchmark anchors both, while insets add the delay optimum and the absolute work.",
+      "observation": "左图固定测量结果，对比四种测量间隔，曲线上的标记指向各自峰值，左上小图汇总峰值随间隔的变化。右图固定测量间隔，对比四种结果；虚线标出马尔可夫参考上限，嵌图改用绝对取功量，展示两种尺度下排序并不相同。色带表示估计的不确定性。",
+      "observationEn": "The left panel fixes the outcome and compares four delays; markers identify peaks, and the upper-left inset summarizes those peaks across delays. The right panel fixes delay and compares four outcomes. A dashed line marks the Markovian reference bound, while the absolute-work inset shows that the ordering changes with the scale. Shaded bands show uncertainty.",
+      "note": "采用出版方完整高清 PNG 原图和官方缩略图，未裁切或重绘。",
+      "noteEn": "The complete publisher PNG and official thumbnail are reproduced without cropping or redrawing.",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-18",
+      "width": 1560,
+      "height": 736,
+      "downloadName": "FigureAtlas_fig-134.png",
+      "detailUrl": "figures/fig-134/"
     }
   ]
 }
