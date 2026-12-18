@@ -1,5 +1,5 @@
 {
-  "version": 1797409642,
+  "version": 1797560587,
   "siteUrl": "https://watermelon-2026.github.io/figure-atlas/",
   "labels": {
     "domains": {
@@ -64,6 +64,10 @@
       "sankey": [
         "桑基与流向图",
         "Sankey & flow diagrams"
+      ],
+      "network": [
+        "相关网络图",
+        "Correlation networks"
       ],
       "radar": [
         "雷达图",
@@ -4611,6 +4615,94 @@
       "height": 1388,
       "downloadName": "FigureAtlas_fig-131.webp",
       "detailUrl": "figures/fig-131/"
+    },
+    {
+      "id": "fig-132",
+      "image": "images/fig-132-abyssal-benthos-fig3.png",
+      "thumbnail": "images/thumb-132.png",
+      "order": 132,
+      "paperTitle": "Natural temporal variation drives biodiversity and coupled ecosystem shifts in abyssal benthos targeted for mining",
+      "authorCredit": "Jeroen Ingels, Bryan O’Malley, Olivier Laroche, Patrick Schwing & Giovanni dos Santos",
+      "journal": "Nature Communications",
+      "year": 2026,
+      "doi": "10.1038/s41467-026-79807-9",
+      "licenseKind": "cc-by-nc-nd",
+      "licenseNote": "CC BY-NC-ND 4.0；署名、非商业使用、不得分发改编版本。© 原作者 2026。",
+      "licenseNoteEn": "CC BY-NC-ND 4.0; attribution, noncommercial use, and no distribution of adaptations. © The Author(s) 2026.",
+      "licenseSource": "https://www.nature.com/articles/s41467-026-79807-9#rightslink",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "note": "采用出版方完整高清 PNG 原图和官方缩略图，未裁切或重绘。",
+      "noteEn": "The complete publisher PNG and official thumbnail are reproduced without cropping or redrawing.",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-18",
+      "paper": "https://www.nature.com/articles/s41467-026-79807-9#Fig3",
+      "figureRef": "Figure 3",
+      "figureRefZh": "图 3",
+      "title": "深海底栖群落的三年变化",
+      "titleEn": "Three years of change in abyssal benthic communities",
+      "domains": [
+        "ecology",
+        "microbiology"
+      ],
+      "kind": "multipanel",
+      "tags": [
+        "layout",
+        "palette",
+        "hierarchy",
+        "illustration"
+      ],
+      "reason": "把生物照片、柱线组合图和百分比堆叠图上下对齐，让读者沿着同一组年份比较动物、环境和微生物。",
+      "reasonEn": "Specimen photos, a combined bar-and-line chart, and a stacked percentage chart align the comparisons across the same three years.",
+      "observation": "三种色调区分有孔虫、小型底栖动物和大型底栖动物，实色与斜纹区分密度与丰富度。环境指标以不同线型和点形叠加；下方面板用同一时间顺序展示微生物门级组成。",
+      "observationEn": "Three colors distinguish foraminifera, meiofauna, and macrofauna. Solid and hatched bars separate density from richness. Distinct lines and markers denote environmental indicators; the lower panel uses the same year order to show microbial composition.",
+      "width": 2000,
+      "height": 1494,
+      "downloadName": "FigureAtlas_fig-132.png",
+      "detailUrl": "figures/fig-132/"
+    },
+    {
+      "id": "fig-133",
+      "image": "images/fig-133-abyssal-benthos-fig6.png",
+      "thumbnail": "images/thumb-133.png",
+      "order": 133,
+      "paperTitle": "Natural temporal variation drives biodiversity and coupled ecosystem shifts in abyssal benthos targeted for mining",
+      "authorCredit": "Jeroen Ingels, Bryan O’Malley, Olivier Laroche, Patrick Schwing & Giovanni dos Santos",
+      "journal": "Nature Communications",
+      "year": 2026,
+      "doi": "10.1038/s41467-026-79807-9",
+      "licenseKind": "cc-by-nc-nd",
+      "licenseNote": "CC BY-NC-ND 4.0；署名、非商业使用、不得分发改编版本。© 原作者 2026。",
+      "licenseNoteEn": "CC BY-NC-ND 4.0; attribution, noncommercial use, and no distribution of adaptations. © The Author(s) 2026.",
+      "licenseSource": "https://www.nature.com/articles/s41467-026-79807-9#rightslink",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "note": "采用出版方完整高清 PNG 原图和官方缩略图，未裁切或重绘。",
+      "noteEn": "The complete publisher PNG and official thumbnail are reproduced without cropping or redrawing.",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-18",
+      "paper": "https://www.nature.com/articles/s41467-026-79807-9#Fig6",
+      "figureRef": "Figure 6",
+      "figureRefZh": "图 6",
+      "title": "深海底栖群落与环境的相关网络",
+      "titleEn": "Correlation network of abyssal benthos and environmental variables",
+      "domains": [
+        "ecology",
+        "microbiology"
+      ],
+      "kind": "network",
+      "tags": [
+        "palette",
+        "geometry",
+        "hierarchy",
+        "illustration"
+      ],
+      "reason": "节点用颜色和形状分组，边用颜色和粗细区分方向与强度，部分节点旁放标本实拍，让复杂网络里的类群更容易辨认。",
+      "reasonEn": "Node shapes and colors separate groups, line color and weight encode the sign and strength of correlations, and specimen photos make selected taxa easier to recognize.",
+      "observation": "同一张图把微生物、不同大小的底栖生物和环境变量连起来。图例将节点类别、相关方向和强度分开说明；连线表示统计相关，不表示已证实的捕食、竞争或因果关系。",
+      "observationEn": "Microbes, benthic taxa across size groups, and environmental variables share one network. Separate legends explain node class, correlation sign, and magnitude. Edges show statistical associations, not demonstrated predation, competition, or causation.",
+      "width": 1750,
+      "height": 1396,
+      "downloadName": "FigureAtlas_fig-133.png",
+      "detailUrl": "figures/fig-133/"
     }
   ]
 }
