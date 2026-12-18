@@ -4518,5 +4518,46 @@ window.FIGURES = [
     "width": 1560,
     "height": 736,
     "downloadName": "FigureAtlas_fig-134.png"
+  },
+  {
+    "id": "fig-135",
+    "image": "images/fig-135-pan-cancer-te-fig4-ab.webp",
+    "thumbnail": "images/thumb-135.webp",
+    "order": 135,
+    "paperTitle": "Comprehensive characterization of transposable element expression reveals regulatory circuitry and clinical implications in cancers",
+    "authorCredit": "Wei Hu, Wenjun Jiang, Zehua Gao, Teng Liu, Yuzhu Fang, Chenyang Zhang, Yunzhe Wang, Xiwen Yang, Xinyi Zhang, Liya Su, Katie W. Gu, Qianfeng Wang, Bo Wen & Zhao Zhang",
+    "journal": "Science Advances",
+    "year": 2026,
+    "doi": "10.1126/sciadv.aec9550",
+    "paper": "https://www.science.org/doi/10.1126/sciadv.aec9550#F4",
+    "figureRef": "Figure 4A–B",
+    "figureRefZh": "图 4A–B",
+    "licenseKind": "cc-by-nc",
+    "licenseNote": "CC BY-NC 4.0；仅限非商业使用，须署名、注明来源与许可，并说明改动。© 原作者 2026。",
+    "licenseNoteEn": "CC BY-NC 4.0; noncommercial use only, with attribution, source, license, and disclosure of changes. © The Authors 2026.",
+    "licenseSource": "https://www.science.org/doi/10.1126/sciadv.aec9550",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "title": "从泛癌总览到单个转座元件的临床关联",
+    "titleEn": "From a pan-cancer overview to clinical associations of one transposable element",
+    "domains": [
+      "biomedical"
+    ],
+    "kind": "multipanel",
+    "tags": [
+      "layout",
+      "hierarchy",
+      "palette"
+    ],
+    "reason": "上方按癌种给出总览，下方用一个实例展开，让读者先看到分布，再理解每种临床关联如何呈现。",
+    "reasonEn": "A cross-cancer overview leads into one example, taking the reader from the overall distribution to the plots underlying each clinical association.",
+    "observation": "A 将柱形图、数值热图与小饼图按癌种对齐，分别展示总量、各类关联数量和关联项数的构成。B 用肾透明细胞癌的 HERVH-int 作例子，把生存曲线、配对表达和分组箱线图排成一行。这些是统计关联，不等同于临床验证。",
+    "observationEn": "A aligns bars, an annotated heatmap, and miniature pies by cancer type to show totals, counts by association type, and the mix by number of associated features. B lines up survival curves, paired expression values, and grouped box plots for one HERVH-int locus in clear cell renal cell carcinoma. These are statistical associations, not clinical validation.",
+    "note": "从出版社高清图 4 提取 A、B 两个面板，移除 C；保留 A、B 的原始标注、颜色和数据，未重绘。",
+    "noteEn": "Panels A and B were extracted from the publisher’s high-resolution Figure 4; panel C was omitted. The retained labels, colors, and data were not redrawn.",
+    "licenseVerified": true,
+    "verifiedAt": "2026-12-18",
+    "width": 4197,
+    "height": 2028,
+    "downloadName": "FigureAtlas_fig-135_Fig4AB.webp"
   }
 ];
