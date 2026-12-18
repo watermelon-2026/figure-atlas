@@ -4496,8 +4496,8 @@ window.FIGURES = [
     "licenseNoteEn": "CC BY 4.0; give credit, cite the source and license, and indicate any changes. © The Author(s) 2026.",
     "licenseSource": "https://www.nature.com/articles/s41567-026-03442-w#rightslink",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "title": "环境记忆如何影响提取功",
-    "titleEn": "How environmental memory affects work extraction",
+    "title": "彩色曲线与同色系半透明色带",
+    "titleEn": "Colored curves with matching translucent bands",
     "domains": [
       "physics"
     ],
@@ -4537,8 +4537,8 @@ window.FIGURES = [
     "licenseNoteEn": "CC BY-NC 4.0; noncommercial use only, with attribution, source, license, and disclosure of changes. © The Authors 2026.",
     "licenseSource": "https://www.science.org/doi/10.1126/sciadv.aec9550",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "title": "从泛癌总览到单个转座元件的临床关联",
-    "titleEn": "From a pan-cancer overview to clinical associations of one transposable element",
+    "title": "彩色分组箱线图叠加散点",
+    "titleEn": "Color-coded grouped box plots with overlaid points",
     "domains": [
       "biomedical"
     ],
