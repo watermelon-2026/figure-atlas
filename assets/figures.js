@@ -4751,5 +4751,47 @@ window.FIGURES = [
     "width": 1430,
     "height": 866,
     "downloadName": "FigureAtlas_fig-140_Fig5.webp"
+  },
+  {
+    "id": "fig-141",
+    "image": "images/fig-141-tree-rings-gas-exchange-fig1.webp",
+    "thumbnail": "images/thumb-141.webp",
+    "order": 141,
+    "paperTitle": "Tree rings show global CO₂-driven rise in leaf photosynthesis and decrease in stomatal conductance since 1901",
+    "authorCredit": "Marja Haagsma, Linnia R. Hawkins, Stephen P. Good, Abigail L. S. Swann, Benjamin G. Buchovecky, Amy X. Liu, Gabriel J. Kooperman, Ashley E. Cornish, Claire M. Zarakas, Charles D. Koven, James T. Randerson, Steven L. Voelker, Dragomira Zheleva & Christopher J. Still",
+    "journal": "Science Advances",
+    "year": 2026,
+    "doi": "10.1126/sciadv.aem9401",
+    "paper": "https://www.science.org/doi/10.1126/sciadv.aem9401#F1",
+    "figureRef": "Figure 1",
+    "figureRefZh": "图 1",
+    "licenseKind": "cc-by-nc",
+    "licenseNote": "CC BY-NC 4.0；© 原作者 2026。限非商业使用，须注明作者、出处与许可。",
+    "licenseNoteEn": "CC BY-NC 4.0; © The Authors 2026. Noncommercial use with author, source and license attribution.",
+    "licenseSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885376/",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "title": "用同一套配色串联趋势线与分组箱线图",
+    "titleEn": "A shared palette for trend lines and grouped box plots",
+    "domains": [
+      "plant",
+      "ecology"
+    ],
+    "kind": "multipanel",
+    "tags": [
+      "layout",
+      "palette",
+      "hierarchy"
+    ],
+    "reason": "上排用统一坐标并排比较三项指标，下排用同色的箱线图叠加散点，让时间趋势和分段变化速率一眼对得上。",
+    "reasonEn": "Three top panels share axis scales, while matching colors in the grouped box plots and overlaid points connect time series to period-specific rates.",
+    "observation": "棕色、青色和紫色分别代表树轮重建、去除 CO₂ 效应的情景与 CLM5 模拟；深浅区分前后时段。上排的实线、虚线与半透明带分别表示平均变化、分段趋势和 50% 包络。",
+    "observationEn": "Brown, teal, and purple consistently identify the tree-ring reconstruction, the scenario without CO₂ effects, and CLM5. Lighter and darker shades distinguish the time periods. Solid lines, dashed lines, and translucent bands indicate mean relative change, segmented trends, and the 50% envelope.",
+    "note": "使用 PubMed Central 开放存档中的完整图 1，未裁切、未重绘。",
+    "noteEn": "Complete Figure 1 from the PubMed Central open archive; not cropped or redrawn.",
+    "licenseVerified": true,
+    "verifiedAt": "2026-12-20",
+    "width": 1600,
+    "height": 978,
+    "downloadName": "FigureAtlas_fig-141_Fig1.webp"
   }
 ];
