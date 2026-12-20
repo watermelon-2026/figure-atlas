@@ -4559,5 +4559,33 @@ window.FIGURES = [
     "width": 4197,
     "height": 2028,
     "downloadName": "FigureAtlas_fig-135_Fig4AB.webp"
+  },
+  {
+    "id": "fig-136",
+    "image": "images/fig-136-nazca-subduction-screenshot.jpg",
+    "title": "双视角三维构造图：地表地形与板块俯冲",
+    "titleEn": "Two 3D views of surface terrain and plate subduction",
+    "kind": "plot3d",
+    "domains": [],
+    "tags": [
+      "layout",
+      "palette",
+      "hierarchy"
+    ],
+    "collection": "web-frameworks",
+    "reason": "同一套构造用相反方向的两个视角呈现：一个交代地表与板块的位置关系，一个让地下流向更容易读。",
+    "reasonEn": "Two opposing views show the same structure: one situates the slab beneath the terrain, while the other makes the subsurface flow paths easier to follow.",
+    "observation": "顶面用地形色带，地下用独立的冷暖色标和曲线箭头，把地形、速度异常与流向分开表达。来源为用户提供的小红书「安适博科技」帖子截图；原始图件出处及转载许可未核实，仅作绘图参考。",
+    "observationEn": "Terrain on the upper surface and subsurface velocity anomalies use separate color scales; curved arrows show directional flow. The supplied screenshot shows a post by 安适博科技 on Xiaohongshu. The original source and reuse license are unverified; this is a visualization reference.",
+    "sourceType": "web",
+    "sourcePlatform": "小红书",
+    "sourceAuthor": "安适博科技",
+    "sourceDocument": "地质学的开篇之作来啦！",
+    "sourceImageSha256": "7d4416219519fdae319b26586183f68183038097ec7d5cc9ef813a2de8b78ba9",
+    "order": 136,
+    "width": 938,
+    "height": 2048,
+    "thumbnail": "images/thumb-136.webp",
+    "downloadName": "FigureAtlas_fig-136_screenshot.jpg"
   }
 ];
