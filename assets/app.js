@@ -309,6 +309,8 @@
     const web=f.sourceType==="web", author=f.sourceType==="author", code=f.computerFileCode;
     $("#lb-web-source").hidden=!web;$("#lb-paper-source").hidden=web||author;
     $("#lb-web-credit").textContent=web?(f.sourceAuthor?(f.sourceAuthorId?t("lb.webCredit",{author:f.sourceAuthor,id:f.sourceAuthorId}):[f.sourcePlatform,f.sourceAuthor].filter(Boolean).join(" · ")):t(f.sourcePlatform==="小红书"?"lb.webUnknown":"lb.webUnspecified")):"";
+    $("#lb-web-link span").textContent=lang==="zh"?"查看来源文章":"View source article";
+    detailLink("#lb-web-link",web?f.sourceUrl:null);
     detailLink("#lb-takedown-contact",web&&!f.sourceAuthor?takedownContact(f):null);
     $("#lb-vector").hidden=!code;
     $("#lb-vector-number").textContent=code?t("lb.vectorNumber",{code}):"";

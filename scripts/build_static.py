@@ -43,7 +43,7 @@ def read_catalog():
                 path = ROOT / asset
                 if Path(asset).is_absolute() or ROOT not in path.resolve().parents or not path.is_file():
                     raise ValueError(f"{figure_id} has an invalid {name} path: {asset}")
-        for name in ("paper", "licenseSource", "licenseUrl"):
+        for name in ("paper", "licenseSource", "licenseUrl", "sourceUrl"):
             url = figure.get(name)
             if url:
                 parts = urlsplit(url)
@@ -117,7 +117,7 @@ def source_details(figure):
             f'账号 {figure["sourceAuthorId"]}' if figure.get("sourceAuthorId") else "",
         ))) or "网络参考图，出处待确认"
         return detail_section(
-            "图片来源", paragraph(credit), anchor("../../NOTICE.md", "图片权利与更正方式")
+            "图片来源", paragraph(credit), anchor(figure.get("sourceUrl"), "查看来源文章"), anchor("../../NOTICE.md", "图片权利与更正方式")
         )
     if figure.get("sourceType") == "author":
         resources = [

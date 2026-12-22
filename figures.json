@@ -1,5 +1,5 @@
 {
-  "version": 1797760965,
+  "version": 1797914561,
   "siteUrl": "https://watermelon-2026.github.io/figure-atlas/",
   "labels": {
     "domains": {
@@ -5031,6 +5031,119 @@
       "height": 978,
       "downloadName": "FigureAtlas_fig-141_Fig1.webp",
       "detailUrl": "figures/fig-141/"
+    },
+    {
+      "id": "fig-142",
+      "image": "images/fig-142-mirrored-pyramid-heatmap.png",
+      "thumbnail": "images/thumb-142.webp",
+      "order": 142,
+      "width": 1001,
+      "height": 946,
+      "downloadName": "FigureAtlas_fig-142.png",
+      "title": "双侧金字塔热图与对称概率色带",
+      "titleEn": "Mirrored pyramid heatmaps with paired probability scales",
+      "domains": [
+        "computational"
+      ],
+      "kind": "heatmap",
+      "tags": [
+        "palette",
+        "geometry",
+        "layout"
+      ],
+      "reason": "以组规模为共享纵向坐标，两侧展开概率矩阵，用青绿与橙色区分聚合和解体。",
+      "reasonEn": "A shared vertical group-size axis anchors two probability matrices, with teal and orange separating aggregation and disaggregation.",
+      "observation": "每行可直接比较最大加入与离开子组的大小分布；虚线是分布的均值，多场景沿用同一构图。",
+      "observationEn": "Each row compares the largest joining and leaving subgroup sizes; dashed lines show distribution means and the layout repeats across contexts.",
+      "paperTitle": "The temporal dynamics of group interactions in higher-order social networks",
+      "authorCredit": "Iacopo Iacopini, Márton Karsai & Alain Barrat",
+      "journal": "Nature Communications",
+      "year": 2024,
+      "doi": "10.1038/s41467-024-50918-5",
+      "paper": "https://www.nature.com/articles/s41467-024-50918-5#Fig3",
+      "figureRef": "Figure 3",
+      "figureRefZh": "图 3",
+      "licenseKind": "cc-by-nc-nd",
+      "licenseNote": "CC BY-NC-ND 4.0，© 原作者 2024；仅限非商业使用，须署名、注明来源和许可，不得发布改编图。",
+      "licenseNoteEn": "CC BY-NC-ND 4.0, © The Authors 2024; noncommercial redistribution with attribution and license, no adapted material.",
+      "licenseSource": "https://www.nature.com/articles/s41467-024-50918-5#rightslink",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-22",
+      "note": "完整出版社图 3，含截图对应的 A 面板，未裁切或重绘。",
+      "noteEn": "Complete publisher Fig. 3, including the requested panel A; no cropping or redrawing.",
+      "detailUrl": "figures/fig-142/"
+    },
+    {
+      "id": "fig-143",
+      "image": "images/fig-143-life-course-violin-plots.png",
+      "thumbnail": "images/thumb-143.webp",
+      "order": 143,
+      "width": 1440,
+      "height": 2482,
+      "downloadName": "FigureAtlas_fig-143.png",
+      "title": "人物剪影引导的彩色分组小提琴图",
+      "titleEn": "Color-coded grouped violin plots with life-stage silhouettes",
+      "domains": [
+        "biomedical"
+      ],
+      "kind": "distribution",
+      "tags": [
+        "illustration",
+        "palette",
+        "layout"
+      ],
+      "reason": "人物剪影与分布形状用同色对应，将青春期、孕产期、更年期的组别顺序直观串联。",
+      "reasonEn": "Color links life-stage silhouettes and distributions, guiding the eye through puberty, pregnancy, and menopause groups.",
+      "observation": "图形宽度表现分布密度，中心点表示中位数，横向零线与显著性标记保持一致；三个纵向面板分别展示总灰质、皮质和皮质下灰质变化。",
+      "observationEn": "Violin width conveys density, dots mark medians, and zero reference lines and significance markers are repeated across total, cortical, and subcortical gray matter panels.",
+      "paperTitle": "Puberty, pregnancy, and menopause show shared and distinct structural changes across the lifespan",
+      "authorCredit": "Sophie R. van ’t Hof, Marieke G. N. Bos, Milou Straathof, Eveline A. Crone & Elseline A. Hoekzema",
+      "journal": "Nature Communications",
+      "year": 2026,
+      "doi": "10.1038/s41467-026-76755-2",
+      "paper": "https://www.nature.com/articles/s41467-026-76755-2#Fig1",
+      "figureRef": "Figure 1",
+      "figureRefZh": "图 1",
+      "licenseKind": "cc-by-nc-nd",
+      "licenseNote": "CC BY-NC-ND 4.0，© 原作者 2026；仅限非商业使用，须署名、注明来源和许可，不得发布改编图。",
+      "licenseNoteEn": "CC BY-NC-ND 4.0, © The Authors 2026; noncommercial redistribution with attribution and license, no adapted material.",
+      "licenseSource": "https://www.nature.com/articles/s41467-026-76755-2#rightslink",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-22",
+      "note": "完整出版社图 1，仅收录这幅小提琴分布图，不收录截图下方网络图。人物艺术绘制署名：make.piccs（见原图注）。未裁切或重绘。",
+      "noteEn": "Complete publisher Fig. 1, comprising only the violin-plot figure rather than the unrelated network below it in the screenshot. Artwork credited to make.piccs in the original caption. No cropping or redrawing.",
+      "detailUrl": "figures/fig-143/"
+    },
+    {
+      "id": "fig-144",
+      "image": "images/fig-144-rope-highlighted-architecture.png",
+      "thumbnail": "images/thumb-144.webp",
+      "order": 144,
+      "width": 1764,
+      "height": 2311,
+      "downloadName": "FigureAtlas_fig-144.png",
+      "title": "嵌套式渐变框架突出模型中的关键模块",
+      "titleEn": "Nested gradient architecture with a highlighted module",
+      "domains": [],
+      "kind": "pipeline",
+      "tags": [
+        "layout",
+        "palette",
+        "hierarchy"
+      ],
+      "collection": "web-frameworks",
+      "reason": "以浅灰外框容纳全局模型，暖色渐变突出重复模块，再用单独紫色箭头引出最想讲解的 RoPE。",
+      "reasonEn": "A light-gray outer frame holds the full architecture, a warm gradient highlights the repeated block, and a purple arrow points to the topic of interest, RoPE.",
+      "observation": "由下向上的单一数据流、嵌套框与外侧虚线注释，让局部机制和全局位置同时可读。来源：Sebastian Raschka 的 Understanding Positional Embeddings in Modern LLMs，图 14，原图保留署名。网络绘图参考；未核实开放转载许可。",
+      "observationEn": "A bottom-to-top data path, nested frames and dotted external callouts connect the global structure to a localized mechanism. Source: Sebastian Raschka, Understanding Positional Embeddings in Modern LLMs, Figure 14. Original attribution retained; reuse license unverified.",
+      "sourceType": "web",
+      "sourcePlatform": "Ahead of AI",
+      "sourceAuthor": "Sebastian Raschka",
+      "sourceDocument": "Understanding Positional Embeddings in Modern LLMs, Fig. 14",
+      "sourceUrl": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
+      "detailUrl": "figures/fig-144/"
     }
   ]
 }
