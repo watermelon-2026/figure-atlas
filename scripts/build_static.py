@@ -43,13 +43,16 @@ def read_catalog():
                 path = ROOT / asset
                 if Path(asset).is_absolute() or ROOT not in path.resolve().parents or not path.is_file():
                     raise ValueError(f"{figure_id} has an invalid {name} path: {asset}")
-        for name in ("paper", "licenseSource", "licenseUrl", "sourceUrl"):
+        for name in ("paper", "licenseSource", "licenseUrl", "sourceUrl", "originalUrl"):
             url = figure.get(name)
             if url:
                 parts = urlsplit(url)
                 if parts.scheme not in ("http", "https") or not parts.netloc:
                     raise ValueError(f"{figure_id} has an invalid {name} URL: {url}")
-        if any(type(figure[key]) is not int or figure[key] <= 0 for key in ("width", "height")):
+        if figure.get("sourceOnly"):
+            if not figure.get("originalUrl") or figure.get("image") or figure.get("thumbnail"):
+                raise ValueError(f"{figure_id} must link to the original without hosted image files")
+        elif any(type(figure[key]) is not int or figure[key] <= 0 for key in ("width", "height")):
             raise ValueError(f"{figure_id} must have positive integer image dimensions")
     return figures, labels
 
@@ -71,6 +74,11 @@ def render_card(figure, labels):
     summary = escape(figure.get("reason") or figure["observation"])
     category = escape(classification(figure, labels))
     link = detail_path(figure)
+    if figure.get("sourceOnly"):
+        return f"""    <article class="card source-reference-card" data-id="{figure['id']}">
+          <a class="source-reference-panel" href="{escape(figure['originalUrl'])}" target="_blank" rel="noopener noreferrer"><span>原文图例 · {escape(figure.get('figureRefZh',''))}</span><strong>在出版社查看原图 ↗</strong></a>
+          <div class="card-body"><div class="card-words"><h3 class="card-title"><a class="title-button" href="{link}">{title}</a></h3><p class="card-reason">{summary}</p><p class="card-classification">{category}</p></div></div>
+        </article>"""
     thumbnail = quote(figure["thumbnail"])
     width, height = figure["width"], figure["height"]
     return f"""    <article class="card" data-id="{figure['id']}">
@@ -153,8 +161,13 @@ def source_details(figure):
 def render_detail(figure, labels, site_url, version):
     title = escape(figure["title"])
     page_url = escape(site_url + detail_path(figure))
-    image = quote(figure["image"])
-    thumbnail_url = escape(site_url + quote(figure["thumbnail"]))
+    if figure.get("sourceOnly"):
+        thumbnail_url = escape(site_url + "assets/mark.svg")
+        figure_markup = f'<a class="source-reference-panel" href="{escape(figure["originalUrl"])}" target="_blank" rel="noopener noreferrer"><span>原文图例 · {escape(figure.get("figureRefZh",""))}</span><strong>在出版社查看原图 ↗</strong></a><figcaption>原图由出版社提供，本站仅收录链接与绘图观察。</figcaption>'
+    else:
+        image = quote(figure["image"])
+        thumbnail_url = escape(site_url + quote(figure["thumbnail"]))
+        figure_markup = f'<img src="../../{image}" width="{figure["width"]}" height="{figure["height"]}" alt="{title}" decoding="async">\n        <figcaption><a href="../../{image}">查看原尺寸图片</a></figcaption>'
     category = escape(classification(figure, labels))
     observation = escape(figure["observation"])
     heading = title + " | Figure Atlas"
@@ -198,8 +211,7 @@ def render_detail(figure, labels, site_url, version):
     </header>
     <div class="figure-page-layout">
       <figure>
-        <img src="../../{image}" width="{figure['width']}" height="{figure['height']}" alt="{title}" decoding="async">
-        <figcaption><a href="../../{image}">查看原尺寸图片</a></figcaption>
+        {figure_markup}
       </figure>
       <div class="figure-page-notes">
 {metadata}

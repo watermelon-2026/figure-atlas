@@ -712,3 +712,11 @@ html[data-figure-transition^="switch-"]::view-transition-new(gallery-lightbox-ne
   .card, .card-img, .chip { transition: none; }
 }
 
+
+/* Source-only references deliberately do not mirror publisher graphics. */
+.source-reference-panel { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:10px; min-height:125px; width:100%; padding:20px 18px; margin:0 auto; background:var(--surface-subtle,#f7f7f6); border:1px solid var(--line,#e1e1e1); border-radius:8px; text-decoration:none; color:var(--ink,#242424); }
+.source-reference-panel span { color:var(--ink-muted,#777); font-size:12px; line-height:1.5; }
+.source-reference-panel strong { font-size:16px; line-height:1.4; }
+.source-reference-panel:hover,.source-reference-panel:focus-visible { border-color:currentColor; }
+.source-reference-card .source-reference-panel { width:calc(100% - 20px); margin:10px; }
+#lb-source-only { max-width:420px; min-height:160px; }

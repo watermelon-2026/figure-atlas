@@ -1,5 +1,5 @@
 {
-  "version": 1797914561,
+  "version": 1798021367,
   "siteUrl": "https://watermelon-2026.github.io/figure-atlas/",
   "labels": {
     "domains": {
@@ -5144,6 +5144,115 @@
       "sourceDocument": "Understanding Positional Embeddings in Modern LLMs, Fig. 14",
       "sourceUrl": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
       "detailUrl": "figures/fig-144/"
+    },
+    {
+      "id": "fig-145",
+      "order": 145,
+      "sourceOnly": true,
+      "originalUrl": "https://www.nature.com/articles/s41559-026-03252-6/figures/1",
+      "title": "样点地图搭配三组渐变横向条形图",
+      "titleEn": "Sampling map paired with three graded horizontal bar charts",
+      "domains": [
+        "plant",
+        "ecology"
+      ],
+      "kind": "multipanel",
+      "tags": [
+        "layout",
+        "palette",
+        "gradient"
+      ],
+      "reason": "先用地图呈现研究范围，再用三组有各自色系的水平条形图对照性状贡献。",
+      "reasonEn": "A map establishes study coverage; three horizontal-bar panels with distinct palettes compare trait contributions.",
+      "observation": "条形按贡献从高到低排列，深浅随数值变化，并在条尾直接标注比例；地图点的颜色区分植物功能型。",
+      "observationEn": "Bars are ranked by contribution, their color intensity follows magnitude, and percentages appear at bar ends; map points distinguish plant functional types.",
+      "paperTitle": "Climate shapes trait–phenology relationships across northern temperate plant communities",
+      "authorCredit": "Nan Zhang et al.",
+      "journal": "Nature Ecology & Evolution",
+      "year": 2026,
+      "doi": "10.1038/s41559-026-03252-6",
+      "paper": "https://www.nature.com/articles/s41559-026-03252-6#Fig1",
+      "figureRef": "Figure 1",
+      "figureRefZh": "图 1",
+      "licenseKind": "rights-reserved",
+      "licenseNote": "出版社保留专有权利，未核实可转载开放许可；本条仅链接出版社原图，不复制、下载或重新绘制。",
+      "licenseNoteEn": "Publisher exclusive rights; no verified open redistribution permission. This entry links to the publisher figure, without mirroring or redrawing.",
+      "licenseSource": "https://www.nature.com/articles/s41559-026-03252-6#rightslink",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-23",
+      "detailUrl": "figures/fig-145/"
+    },
+    {
+      "id": "fig-146",
+      "order": 146,
+      "sourceOnly": true,
+      "originalUrl": "https://www.nature.com/articles/s41558-026-02819-2/figures/5",
+      "title": "地图内嵌区域柱形图，配合季节相位曲线",
+      "titleEn": "Maps with regional bar insets and seasonal-phase curves",
+      "domains": [
+        "ecology"
+      ],
+      "kind": "multipanel",
+      "tags": [
+        "layout",
+        "hierarchy",
+        "palette"
+      ],
+      "reason": "空间热图通过嵌入的小柱形图补充区域与情景对比，右侧曲线进一步连接到季节时间。",
+      "reasonEn": "Inset bars enrich the spatial maps with regional and scenario comparisons; adjacent curves connect the maps to seasonal timing.",
+      "observation": "左侧蓝色梯度地图与四组一致配色的区域柱形图组合；右侧多条相位曲线共享零日参考线及半透明色带。",
+      "observationEn": "Blue-gradient maps combine with consistently colored inset bars, while the phase curves share a day-zero reference and translucent bands.",
+      "paperTitle": "Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity",
+      "authorCredit": "Yuheng Yang & Ruiying Zhao",
+      "journal": "Nature Climate Change",
+      "year": 2026,
+      "doi": "10.1038/s41558-026-02819-2",
+      "paper": "https://www.nature.com/articles/s41558-026-02819-2#Fig5",
+      "figureRef": "Figure 5",
+      "figureRefZh": "图 5",
+      "licenseKind": "rights-reserved",
+      "licenseNote": "出版社保留专有权利，未核实可转载开放许可；本条仅链接出版社原图，不复制、下载或重新绘制。",
+      "licenseNoteEn": "Publisher exclusive rights; no verified open redistribution permission. This entry links to the publisher figure, without mirroring or redrawing.",
+      "licenseSource": "https://www.nature.com/articles/s41558-026-02819-2#rightslink",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-23",
+      "detailUrl": "figures/fig-146/"
+    },
+    {
+      "id": "fig-147",
+      "order": 147,
+      "sourceOnly": true,
+      "originalUrl": "https://www.nature.com/articles/s41558-026-02819-2/figures/2",
+      "title": "六宫格情景折线与同色系不确定性色带",
+      "titleEn": "Six-panel scenario trends with matching uncertainty bands",
+      "domains": [
+        "ecology"
+      ],
+      "kind": "multipanel",
+      "tags": [
+        "layout",
+        "palette",
+        "gradient"
+      ],
+      "reason": "两行对应不同急转类型、三列对应三个指标，用统一的时间轴和共享图例把六条叙事并排呈现。",
+      "reasonEn": "Two rows distinguish swing directions and three columns distinguish metrics, connected by consistent time axes and a shared legend.",
+      "observation": "灰色表示历史期，蓝与橙色表示两种未来排放情景；中心趋势线与同色半透明波动带保持层级，便于跨面板比较变化。",
+      "observationEn": "Gray encodes the historical period; blue and orange identify future scenarios. Matching translucent bands and solid trend lines maintain a clear hierarchy across panels.",
+      "paperTitle": "Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity",
+      "authorCredit": "Yuheng Yang & Ruiying Zhao",
+      "journal": "Nature Climate Change",
+      "year": 2026,
+      "doi": "10.1038/s41558-026-02819-2",
+      "paper": "https://www.nature.com/articles/s41558-026-02819-2#Fig2",
+      "figureRef": "Figure 2",
+      "figureRefZh": "图 2",
+      "licenseKind": "rights-reserved",
+      "licenseNote": "出版社保留专有权利，未核实可转载开放许可；本条仅链接出版社原图，不复制、下载或重新绘制。",
+      "licenseNoteEn": "Publisher exclusive rights; no verified open redistribution permission. This entry links to the publisher figure, without mirroring or redrawing.",
+      "licenseSource": "https://www.nature.com/articles/s41558-026-02819-2#rightslink",
+      "licenseVerified": true,
+      "verifiedAt": "2026-12-23",
+      "detailUrl": "figures/fig-147/"
     }
   ]
 }

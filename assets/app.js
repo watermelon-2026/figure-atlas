@@ -170,6 +170,14 @@
     const classLabel=[kind,domain].filter(Boolean).join(" · ");
     const classification=`<span>${escapeHtml(kind)}</span>`+(domain?`<span class="meta-dot" aria-hidden="true">·</span><span>${escapeHtml(domain)}</span>`:"");
     const paperAction=f.paper?`<a class="card-action-link" href="${escapeHtml(f.paper)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("lb.paper"))}${icon("arrow")}</a>`:"";
+    if(f.sourceOnly) {
+      const sourceLabel=lang==="zh"?"在出版社查看原图":"View figure at publisher";
+      const figureLabel=lang==="zh"?(f.figureRefZh||"原文图例"):(f.figureRef||"Source figure");
+      return `<article class="card source-reference-card" data-id="${f.id}">
+        <a class="source-reference-panel" href="${escapeHtml(f.originalUrl)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(figureLabel)} · ${escapeHtml(f.journal||"")}</span><strong>${sourceLabel} ↗</strong></a>
+        <div class="card-body"><div class="card-words"><h3 class="card-title"><a class="title-button" href="${detailPage}" data-open="${f.id}">${escapeHtml(title(f))}</a></h3><p class="card-reason">${escapeHtml(summary)}</p><p class="card-classification" title="${escapeHtml(classLabel)}">${classification}</p></div><div class="card-actions">${paperAction}<div class="card-icon-actions"><button class="bookmark-button${isSaved?" is-saved":""}" data-save="${f.id}" type="button" aria-pressed="${isSaved}" aria-label="${t(isSaved?"unsave":"save")}">${icon("bookmark")}</button></div></div></div>
+      </article>`;
+    }
     return `<article class="card" data-id="${f.id}">
       <a class="image-open" href="${detailPage}" data-open="${f.id}" aria-label="${escapeHtml(t("view",{title:title(f)}))}"><span class="img-slot" style="aspect-ratio:${f.width}/${f.height}"><img class="card-img" data-src="${escapeHtml(f.thumbnail)}" data-srcset="${escapeHtml(f.thumbnail)} 1x, ${escapeHtml(f.image)} 2x" width="${f.width}" height="${f.height}" alt="${escapeHtml(title(f))}" decoding="async"><span class="card-image-number">FIG. ${String(f.order).padStart(2,"0")}</span></span></a>
       <div class="card-body"><div class="card-words"><h3 class="card-title"><a class="title-button" href="${detailPage}" data-open="${f.id}">${escapeHtml(title(f))}</a></h3><p class="card-reason">${escapeHtml(summary)}</p><p class="card-classification" title="${escapeHtml(classLabel)}">${classification}</p></div><div class="card-actions"><a class="card-action-link" href="${escapeHtml(f.image)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("lb.original"))}${icon("arrow")}</a>${paperAction}<div class="card-icon-actions"><button class="bookmark-button${isSaved?" is-saved":""}" data-save="${f.id}" type="button" aria-pressed="${isSaved}" aria-label="${t(isSaved?"unsave":"save")}">${icon("bookmark")}</button><a class="download-button" href="${escapeHtml(f.image)}" download="${escapeHtml(downloadName(f))}" aria-label="${escapeHtml(t("download"))}" title="${escapeHtml(t("download"))}">${icon("download")}</a></div></div></div>
@@ -298,7 +306,14 @@
     else a.removeAttribute("href");
   }
   function setFigureContent(f) {
-    currentId=f.id;$("#lb-img").src=f.image;$("#lb-img").alt=title(f);$("#lb-title").textContent=title(f);
+    currentId=f.id;const sourceOnly=Boolean(f.sourceOnly);
+    $("#lb-img").hidden=sourceOnly;
+    if(sourceOnly) $("#lb-img").removeAttribute("src"); else $("#lb-img").src=f.image;
+    $("#lb-img").alt=title(f);$("#lb-title").textContent=title(f);
+    $("#lb-source-only").hidden=!sourceOnly;
+    $("#lb-source-only span").textContent=lang==="zh"?"原图由出版社提供":"Original figure at publisher";
+    $("#lb-source-only strong").textContent=lang==="zh"?"在出版社查看原图 ↗":"View figure at publisher ↗";
+    if(sourceOnly) $("#lb-source-only").href=f.originalUrl; else $("#lb-source-only").removeAttribute("href");
     $("#lb-selection").hidden=!f.reason;
     $("#lb-reason").textContent=lang==="en"?(f.reasonEn||f.reason||""):(f.reason||"");$("#lb-observation").textContent=lang==="zh"?f.observation:f.observationEn;
     const inCollection=isCollection(f.collection);
@@ -337,8 +352,9 @@
     detailLink("#lb-license-url",f.licenseUrl);
     $("#lb-verification").hidden=!f.licenseVerified;$("#lb-verification").textContent=f.licenseVerified?t("lb.verifiedAt",{date:f.verifiedAt}):"";
     $("#lb-document-note").hidden=!f.note;$("#lb-document-note").textContent=lang==="en"?(f.noteEn||f.note||""):(f.note||"");
-    detailLink("#lb-paper",f.paper);$("#lb-original").href=f.image;
-    $("#lb-download").href=f.image;$("#lb-download").setAttribute("download",downloadName(f));
+    detailLink("#lb-paper",f.paper);detailLink("#lb-original",sourceOnly?null:f.image);
+    detailLink("#lb-download",sourceOnly?null:f.image);
+    if(sourceOnly) $("#lb-download").removeAttribute("download"); else $("#lb-download").setAttribute("download",downloadName(f));
     const isSaved=saved.has(f.id);$("#lb-save").setAttribute("aria-pressed",String(isSaved));$("#lb-save span").textContent=t(isSaved?"lb.saved":"lb.save");
     const list=navigationFigures(), i=list.findIndex(x=>x.id===f.id);$("#lb-position").textContent=`${String(i+1).padStart(2,"0")} / ${list.length}`;$("#lb-prev").disabled=i<=0;$("#lb-next").disabled=i>=list.length-1;
     $(".figure-meta").scrollTop=0;$(".figure-content").scrollTop=0;
