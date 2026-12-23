@@ -81,6 +81,9 @@ def render_card(figure, labels):
         </article>"""
     thumbnail = quote(figure["thumbnail"])
     width, height = figure["width"], figure["height"]
+    credit = ""
+    if figure.get("previewOnly"):
+        credit = f'<p class="card-classification"><a href="{escape(figure["paper"])}" target="_blank" rel="noopener noreferrer">{escape(" · ".join(str(figure.get(k,"")) for k in ("authorCredit","journal","year","figureRefZh")))}</a></p>'
     return f"""    <article class="card" data-id="{figure['id']}">
       <a class="image-open" href="{link}">
         <span class="img-slot loaded" style="aspect-ratio:{width}/{height}">
@@ -90,7 +93,7 @@ def render_card(figure, labels):
       <div class="card-body"><div class="card-words">
         <h3 class="card-title"><a class="title-button" href="{link}">{title}</a></h3>
         <p class="card-reason">{summary}</p>
-        <p class="card-classification">{category}</p>
+        <p class="card-classification">{category}</p>{credit}
       </div></div>
     </article>"""
 
@@ -167,7 +170,11 @@ def render_detail(figure, labels, site_url, version):
     else:
         image = quote(figure["image"])
         thumbnail_url = escape(site_url + quote(figure["thumbnail"]))
-        figure_markup = f'<img src="../../{image}" width="{figure["width"]}" height="{figure["height"]}" alt="{title}" decoding="async">\n        <figcaption><a href="../../{image}">查看原尺寸图片</a></figcaption>'
+        if figure.get("previewOnly"):
+            caption = f'赏析预览 · {escape(figure.get("figureRefZh",""))} · <a href="{escape(figure["originalUrl"])}" target="_blank" rel="noopener noreferrer">在出版社查看原图</a>'
+        else:
+            caption = f'<a href="../../{image}">查看原尺寸图片</a>'
+        figure_markup = f'<img src="../../{image}" width="{figure["width"]}" height="{figure["height"]}" alt="{title}" decoding="async">\n        <figcaption>{caption}</figcaption>'
     category = escape(classification(figure, labels))
     observation = escape(figure["observation"])
     heading = title + " | Figure Atlas"

@@ -178,9 +178,12 @@
         <div class="card-body"><div class="card-words"><h3 class="card-title"><a class="title-button" href="${detailPage}" data-open="${f.id}">${escapeHtml(title(f))}</a></h3><p class="card-reason">${escapeHtml(summary)}</p><p class="card-classification" title="${escapeHtml(classLabel)}">${classification}</p></div><div class="card-actions">${paperAction}<div class="card-icon-actions"><button class="bookmark-button${isSaved?" is-saved":""}" data-save="${f.id}" type="button" aria-pressed="${isSaved}" aria-label="${t(isSaved?"unsave":"save")}">${icon("bookmark")}</button></div></div></div>
       </article>`;
     }
+    const originalHref=f.previewOnly?f.originalUrl:f.image;
+    const previewCredit=f.previewOnly?`<p class="card-classification"><a href="${escapeHtml(f.paper)}" target="_blank" rel="noopener noreferrer">${escapeHtml([f.authorCredit,f.journal,f.year,lang==="zh"?f.figureRefZh:f.figureRef].filter(Boolean).join(" · "))}</a></p>`:"";
+    const downloadAction=f.previewOnly?"":`<a class="download-button" href="${escapeHtml(f.image)}" download="${escapeHtml(downloadName(f))}" aria-label="${escapeHtml(t("download"))}" title="${escapeHtml(t("download"))}">${icon("download")}</a>`;
     return `<article class="card" data-id="${f.id}">
       <a class="image-open" href="${detailPage}" data-open="${f.id}" aria-label="${escapeHtml(t("view",{title:title(f)}))}"><span class="img-slot" style="aspect-ratio:${f.width}/${f.height}"><img class="card-img" data-src="${escapeHtml(f.thumbnail)}" data-srcset="${escapeHtml(f.thumbnail)} 1x, ${escapeHtml(f.image)} 2x" width="${f.width}" height="${f.height}" alt="${escapeHtml(title(f))}" decoding="async"><span class="card-image-number">FIG. ${String(f.order).padStart(2,"0")}</span></span></a>
-      <div class="card-body"><div class="card-words"><h3 class="card-title"><a class="title-button" href="${detailPage}" data-open="${f.id}">${escapeHtml(title(f))}</a></h3><p class="card-reason">${escapeHtml(summary)}</p><p class="card-classification" title="${escapeHtml(classLabel)}">${classification}</p></div><div class="card-actions"><a class="card-action-link" href="${escapeHtml(f.image)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("lb.original"))}${icon("arrow")}</a>${paperAction}<div class="card-icon-actions"><button class="bookmark-button${isSaved?" is-saved":""}" data-save="${f.id}" type="button" aria-pressed="${isSaved}" aria-label="${t(isSaved?"unsave":"save")}">${icon("bookmark")}</button><a class="download-button" href="${escapeHtml(f.image)}" download="${escapeHtml(downloadName(f))}" aria-label="${escapeHtml(t("download"))}" title="${escapeHtml(t("download"))}">${icon("download")}</a></div></div></div>
+      <div class="card-body"><div class="card-words"><h3 class="card-title"><a class="title-button" href="${detailPage}" data-open="${f.id}">${escapeHtml(title(f))}</a></h3><p class="card-reason">${escapeHtml(summary)}</p><p class="card-classification" title="${escapeHtml(classLabel)}">${classification}</p>${previewCredit}</div><div class="card-actions"><a class="card-action-link" href="${escapeHtml(originalHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("lb.original"))}${icon("arrow")}</a>${paperAction}<div class="card-icon-actions"><button class="bookmark-button${isSaved?" is-saved":""}" data-save="${f.id}" type="button" aria-pressed="${isSaved}" aria-label="${t(isSaved?"unsave":"save")}">${icon("bookmark")}</button>${downloadAction}</div></div></div>
     </article>`;
   }
   /* Original gallery lazy loading, with local thumbnails and no external image requests. */
@@ -352,9 +355,9 @@
     detailLink("#lb-license-url",f.licenseUrl);
     $("#lb-verification").hidden=!f.licenseVerified;$("#lb-verification").textContent=f.licenseVerified?t("lb.verifiedAt",{date:f.verifiedAt}):"";
     $("#lb-document-note").hidden=!f.note;$("#lb-document-note").textContent=lang==="en"?(f.noteEn||f.note||""):(f.note||"");
-    detailLink("#lb-paper",f.paper);detailLink("#lb-original",sourceOnly?null:f.image);
-    detailLink("#lb-download",sourceOnly?null:f.image);
-    if(sourceOnly) $("#lb-download").removeAttribute("download"); else $("#lb-download").setAttribute("download",downloadName(f));
+    detailLink("#lb-paper",f.paper);detailLink("#lb-original",f.previewOnly?f.originalUrl:sourceOnly?null:f.image);
+    detailLink("#lb-download",sourceOnly||f.previewOnly?null:f.image);
+    if(sourceOnly||f.previewOnly) $("#lb-download").removeAttribute("download"); else $("#lb-download").setAttribute("download",downloadName(f));
     const isSaved=saved.has(f.id);$("#lb-save").setAttribute("aria-pressed",String(isSaved));$("#lb-save span").textContent=t(isSaved?"lb.saved":"lb.save");
     const list=navigationFigures(), i=list.findIndex(x=>x.id===f.id);$("#lb-position").textContent=`${String(i+1).padStart(2,"0")} / ${list.length}`;$("#lb-prev").disabled=i<=0;$("#lb-next").disabled=i>=list.length-1;
     $(".figure-meta").scrollTop=0;$(".figure-content").scrollTop=0;
