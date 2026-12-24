@@ -1927,6 +1927,7 @@ window.FIGURES = [
   },
   {
     "id": "fig-44",
+    "computerFileCode": "J-059",
     "image": "images/neutrophil-discovery-figure-1.png",
     "sourceDocument": "出版社图 1 · Review of neutrophil discovery and development",
     "sourceImageSha256": "98a35d65de9971bc77c6d491835ca2d4822de034152a16ef41f9d73523a0d057",
