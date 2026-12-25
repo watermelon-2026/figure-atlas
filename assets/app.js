@@ -55,6 +55,9 @@
   ];
   const curatedAuthor = ["fig-102","fig-88","fig-108","fig-107","fig-90","fig-105","fig-86","fig-93","fig-94","fig-96"];
   const curatedLast = "fig-15";
+  // Keep these three visually similar Sankey examples toward the end of curated browsing.
+  const deferredCurated = new Set(["fig-151","fig-152","fig-153"]);
+  const deferredRank = f => Number(deferredCurated.has(f.id));
   let filtered=[], shown=0, currentId=null, opener=null, aboutOpener=null, lazyIO=null;
   const PAGE=24, lb=$("#lightbox"), about=$("#about-modal");
   const collectionToggles=[...document.querySelectorAll("[data-collection-toggle]")];
@@ -101,7 +104,7 @@
     };
     const compare=state.sort==="title"?(a,b)=>(a.paperTitle||title(a)).localeCompare(b.paperTitle||title(b)):
       state.sort==="document"?(a,b)=>a.order-b.order:
-      (a,b)=>Number(a.id===curatedLast)-Number(b.id===curatedLast)||rank(a)-rank(b);
+      (a,b)=>Number(a.id===curatedLast)-Number(b.id===curatedLast)||deferredRank(a)-deferredRank(b)||rank(a)-rank(b);
     return list.slice().sort((a,b)=>browseGroup(a)-browseGroup(b)||compare(a,b));
   }
   function prioritizeHome(list, laneCount) {
@@ -111,7 +114,7 @@
     // Keep the five original featured cards at the start of the main gallery.
     const opening=new Set([PRIMARY_LEAD,...curated.slice(0,4)]);
     const pinned=main.filter(f=>opening.has(f.id));
-    const newest=items=>items.slice().sort((a,b)=>b.order-a.order);
+    const newest=items=>items.slice().sort((a,b)=>deferredRank(a)-deferredRank(b)||b.order-a.order);
     if(!laneCount)return [...pinned,...newest(main.filter(f=>!opening.has(f.id))),...rest];
     const left=main.slice(0,Math.ceil(main.length/laneCount));
     const leftIds=new Set(left.map(f=>f.id));
